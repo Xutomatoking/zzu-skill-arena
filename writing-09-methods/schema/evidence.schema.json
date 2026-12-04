@@ -1,0 +1,108 @@
+{
+  "type": "object",
+  "required": [
+    "records"
+  ],
+  "properties": {
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "section",
+          "element",
+          "text",
+          "evidence"
+        ],
+        "properties": {
+          "section": {
+            "enum": [
+              "methods",
+              "experiments"
+            ]
+          },
+          "element": {
+            "enum": [
+              "steps",
+              "settings",
+              "parameters",
+              "dataset",
+              "controls",
+              "reproducibility"
+            ]
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "subject": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1,
+            "description": "原材料中的单位。已知无量纲时填 dimensionless，材料不足以确定时填 not_reported。旧版可省略。"
+          },
+          "checks": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "environment",
+                "seed",
+                "split",
+                "evaluation",
+                "hyperparameters"
+              ]
+            }
+          },
+          "inference": {
+            "type": "boolean"
+          },
+          "limitation": {
+            "type": "boolean",
+            "description": "正文说明具体变化条件及其影响，例如换用不同温度、样本或设备。推断需标记 inference。"
+          },
+          "comparison": {
+            "type": "boolean",
+            "description": "为 true 时使用 controls 要素，正文写明可比组别或条件、共同指标和各方可逐字核验的数值。"
+          },
+          "evidence": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "file",
+                "lines",
+                "quote"
+              ],
+              "properties": {
+                "file": {
+                  "type": "string"
+                },
+                "locator": {
+                  "type": "string"
+                },
+                "lines": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "quote": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "case_id": "urban-heat-manuscript",
+  "output_contract": [
+    "citations",
+    "numbering_map",
+    "library_numbering_map",
+    "renumbering",
+    "deduplication",
+    "conversion",
+    "verification",
+    "revised_text"
+  ]
+}

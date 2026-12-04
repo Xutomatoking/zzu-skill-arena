@@ -1,0 +1,15 @@
+2023.mtsummit-research.16 / https://aclanthology.org/2023.mtsummit-research.16/
+[摘要，资料笔记] 检查常用的指标分差经验法则和人评分差的统计显著性是否对应。BLEU 经验阈值无法保证人评显著，且可能随翻译方向或领域变化。
+[§3.4，论文页 190，局限摘录] predicts whether the human score difference will be significant
+[摘要，论文页 186，局限摘录] We also show ways in which these rules of thumb fail to generalize across translation directions or domains.
+[摘要，论文页 186，局限摘录] common rules of thumb about BLEU score differences do not in fact guarantee that human annotators will find significant differences between systems.
+[摘要，论文页 186，研究空白，资料笔记] 分差经验阈值在新的翻译方向或领域仍需单独验证其与人评显著性的关系。
+[§3.4，论文页 190，资料笔记] 对归一化的句级人工 DA/SQM 分数做单侧配对 t 检验，再用保序回归估计在给定指标分差时人评分差显著的概率。
+[§3.5，论文页 190，资料笔记] WMT19-22 人评系统对，只比较相同语言对和方向的系统，并要求共同的人评片段达到论文规定的最低数量。
+[表 1，论文页 190，资料笔记] 在该分析中，BLEU 分差为 2.0 时，拟合得到的人评分差显著的概率为 0.56；人评检验采用 p < 0.05。
+[摘要，问题，短句：指标分差阈值能否预测人评显著，资料笔记] 检查常用自动评测指标的分差经验法则是否对应系统间人评分差显著。
+[§3.4，论文页 190，方法，短句：按指标分差用保序回归估计人评显著概率，资料笔记] 对归一化的句级人工 DA/SQM 分数做单侧配对 t 检验，再按指标分差用保序回归估计人评显著概率。
+[§3.5，论文页 190，数据，短句：使用 WMT19-22 人评系统对，资料笔记] 使用 WMT19-22 人评系统对，系统须属于同一翻译方向，并有足够的共同人评片段。
+[表 1，论文页 190，评测，短句：BLEU差2.0时人评显著概率为0.56，资料笔记] 以 p < 0.05 判定人评分差显著。BLEU 分差为 2.0 时，拟合的人评分差显著概率为 0.56。
+[摘要，局限，短句：经验阈值难以跨方向或领域推广，资料笔记] 常用 BLEU 分差阈值无法保证人评分差显著，经验阈值难以跨方向或领域推广。
+[§3.4，论文页 190，研究空白，资料笔记] Lo 等人的保序回归估计给定指标分差时人评分差显著的概率。这个估计量未直接给出同一分差下指标排序与人评排序一致的系统对比例。

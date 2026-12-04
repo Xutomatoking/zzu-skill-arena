@@ -1,0 +1,12 @@
+{
+  "case_id": "public-eddy-probe",
+  "output_contract": {
+    "章节正文": "string",
+    "要素表": "object",
+    "参数表": "array",
+    "数值溯源": "array",
+    "复现清单": "array",
+    "限制": "array",
+    "缺口清单": "array"
+  }
+}

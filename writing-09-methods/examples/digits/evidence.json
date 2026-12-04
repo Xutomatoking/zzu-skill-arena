@@ -1,0 +1,172 @@
+{
+  "records": [
+    {
+      "section": "methods",
+      "element": "dataset",
+      "text": "通过 scikit-learn 加载手写数字数据，输入为 8x8 像素的数字图像。",
+      "evidence": [
+        {
+          "file": "material.txt",
+          "locator": "Digits dataset／加载与图像说明",
+          "lines": [
+            1,
+            2
+          ],
+          "quote": "digits = datasets.load_digits()\ndigits dataset consists of 8x8 pixel images of digits."
+        }
+      ]
+    },
+    {
+      "section": "methods",
+      "element": "steps",
+      "text": "将每幅图像展平，再将训练划分交给支持向量分类器拟合。",
+      "evidence": [
+        {
+          "file": "material.txt",
+          "locator": "Classification／图像重排",
+          "lines": [
+            3,
+            3
+          ],
+          "quote": "data = digits.images.reshape((n_samples, -1))"
+        },
+        {
+          "file": "material.txt",
+          "locator": "Classification／训练调用",
+          "lines": [
+            6,
+            6
+          ],
+          "quote": "clf.fit(X_train, y_train)"
+        }
+      ]
+    },
+    {
+      "section": "methods",
+      "element": "parameters",
+      "text": "支持向量分类器采用 gamma=0.001。",
+      "checks": [
+        "hyperparameters"
+      ],
+      "subject": "手写数字主实验／gamma",
+      "value": "0.001",
+      "evidence": [
+        {
+          "file": "material.txt",
+          "locator": "Classification／配置键 gamma",
+          "lines": [
+            4,
+            4
+          ],
+          "quote": "clf = svm.SVC(gamma=0.001)"
+        }
+      ]
+    },
+    {
+      "section": "methods",
+      "element": "reproducibility",
+      "text": "训练及推断分别使用拟合与预测调用，运行顺序可从分类代码定位。",
+      "evidence": [
+        {
+          "file": "material.txt",
+          "locator": "Classification／拟合与预测",
+          "lines": [
+            6,
+            7
+          ],
+          "quote": "clf.fit(X_train, y_train)\npredicted = clf.predict(X_test)"
+        }
+      ]
+    },
+    {
+      "section": "experiments",
+      "element": "dataset",
+      "text": "按数据原有顺序划分，测试比例由 test_size=0.5 指定，并设置 shuffle=False。",
+      "checks": [
+        "split"
+      ],
+      "evidence": [
+        {
+          "file": "material.txt",
+          "locator": "Classification／配置键 test_size、shuffle",
+          "lines": [
+            5,
+            5
+          ],
+          "quote": "data, digits.target, test_size=0.5, shuffle=False"
+        }
+      ]
+    },
+    {
+      "section": "experiments",
+      "element": "settings",
+      "text": "在保留的测试划分上生成预测，对真实标签和预测标签调用分类报告与混淆矩阵。",
+      "checks": [
+        "evaluation"
+      ],
+      "evidence": [
+        {
+          "file": "material.txt",
+          "locator": "Classification／预测与分类报告",
+          "lines": [
+            7,
+            8
+          ],
+          "quote": "predicted = clf.predict(X_test)\nmetrics.classification_report(y_test, predicted)"
+        },
+        {
+          "file": "material.txt",
+          "locator": "Classification／混淆矩阵调用",
+          "lines": [
+            10,
+            10
+          ],
+          "quote": "disp = metrics.ConfusionMatrixDisplay.from_predictions(y_test, predicted)"
+        }
+      ]
+    },
+    {
+      "section": "experiments",
+      "element": "settings",
+      "text": "官方分类报告在测试划分的 899 个样本上记载 accuracy 为 0.97。",
+      "evidence": [
+        {
+          "file": "material.txt",
+          "locator": "发布的分类报告／accuracy 行",
+          "lines": [
+            9,
+            9
+          ],
+          "quote": "accuracy                           0.97       899"
+        }
+      ]
+    },
+    {
+      "section": "experiments",
+      "element": "reproducibility",
+      "text": "公开结果基于原有样本顺序和固定图像布局。改变样本顺序会改变切分成员，使用不同图像布局或不同采集来源时需重新验证。",
+      "inference": true,
+      "limitation": true,
+      "evidence": [
+        {
+          "file": "material.txt",
+          "locator": "Digits dataset／图像布局",
+          "lines": [
+            2,
+            2
+          ],
+          "quote": "digits dataset consists of 8x8 pixel images of digits."
+        },
+        {
+          "file": "material.txt",
+          "locator": "Classification／配置键 test_size、shuffle",
+          "lines": [
+            5,
+            5
+          ],
+          "quote": "data, digits.target, test_size=0.5, shuffle=False"
+        }
+      ]
+    }
+  ]
+}

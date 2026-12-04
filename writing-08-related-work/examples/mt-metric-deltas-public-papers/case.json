@@ -1,0 +1,303 @@
+{
+  "case_id": "mt-metric-deltas-public-papers",
+  "materials": [
+    "post.txt",
+    "lo.txt",
+    "kocmi.txt",
+    "callison-burch.txt",
+    "freitag.txt",
+    "mathur.txt",
+    "kocmi-2021.txt"
+  ],
+  "bibliography": {
+    "post-2018-call": {
+      "document_id": "W18-6319",
+      "role": "prior",
+      "title": "A Call for Clarity in Reporting BLEU Scores",
+      "authors": [
+        "Matt Post"
+      ],
+      "year": 2018,
+      "doi": "10.18653/v1/W18-6319",
+      "url": "https://aclanthology.org/W18-6319/",
+      "files": [
+        "post.txt"
+      ]
+    },
+    "lo-etal-2023-beyond": {
+      "document_id": "2023.mtsummit-research.16",
+      "role": "prior",
+      "title": "Beyond Correlation: Making Sense of the Score Differences of New MT Evaluation Metrics",
+      "authors": [
+        "Chi-kiu Lo",
+        "Rebecca Knowles",
+        "Cyril Goutte"
+      ],
+      "year": 2023,
+      "url": "https://aclanthology.org/2023.mtsummit-research.16/",
+      "files": [
+        "lo.txt"
+      ]
+    },
+    "callison-burch-etal-2006-evaluating": {
+      "document_id": "E06-1032",
+      "role": "prior",
+      "title": "Re-evaluating the Role of Bleu in Machine Translation Research",
+      "authors": [
+        "Chris Callison-Burch",
+        "Miles Osborne",
+        "Philipp Koehn"
+      ],
+      "year": 2006,
+      "url": "https://aclanthology.org/E06-1032/",
+      "files": [
+        "callison-burch.txt"
+      ]
+    },
+    "freitag-etal-2023-results": {
+      "document_id": "2023.wmt-1.51",
+      "role": "prior",
+      "title": "Results of WMT23 Metrics Shared Task: Metrics Might Be Guilty but References Are Not Innocent",
+      "authors": [
+        "Markus Freitag",
+        "Nitika Mathur",
+        "Chi-kiu Lo",
+        "Eleftherios Avramidis",
+        "Ricardo Rei",
+        "Brian Thompson",
+        "Tom Kocmi",
+        "Frederic Blain",
+        "Daniel Deutsch",
+        "Craig Stewart",
+        "Chrysoula Zerva",
+        "Sheila Castilho",
+        "Alon Lavie",
+        "George Foster"
+      ],
+      "year": 2023,
+      "doi": "10.18653/v1/2023.wmt-1.51",
+      "url": "https://aclanthology.org/2023.wmt-1.51/",
+      "files": [
+        "freitag.txt"
+      ]
+    },
+    "mathur-etal-2020-tangled": {
+      "document_id": "2020.acl-main.448",
+      "role": "prior",
+      "title": "Tangled up in BLEU: Reevaluating the Evaluation of Automatic Machine Translation Evaluation Metrics",
+      "authors": [
+        "Nitika Mathur",
+        "Timothy Baldwin",
+        "Trevor Cohn"
+      ],
+      "year": 2020,
+      "doi": "10.18653/v1/2020.acl-main.448",
+      "url": "https://aclanthology.org/2020.acl-main.448/",
+      "files": [
+        "mathur.txt"
+      ]
+    },
+    "kocmi-etal-2021-ship": {
+      "document_id": "2021.wmt-1.57",
+      "role": "prior",
+      "title": "To Ship or Not to Ship: An Extensive Evaluation of Automatic Metrics for Machine Translation",
+      "authors": [
+        "Tom Kocmi",
+        "Christian Federmann",
+        "Roman Grundkiewicz",
+        "Marcin Junczys-Dowmunt",
+        "Hitokazu Matsushita",
+        "Arul Menezes"
+      ],
+      "year": 2021,
+      "url": "https://aclanthology.org/2021.wmt-1.57/",
+      "files": [
+        "kocmi-2021.txt"
+      ]
+    },
+    "kocmi-etal-2024-navigating": {
+      "document_id": "2024.acl-long.110",
+      "role": "target",
+      "title": "Navigating the Metrics Maze: Reconciling Score Magnitudes and Accuracies",
+      "authors": [
+        "Tom Kocmi",
+        "Vilém Zouhar",
+        "Christian Federmann",
+        "Matt Post"
+      ],
+      "year": 2024,
+      "doi": "10.18653/v1/2024.acl-long.110",
+      "url": "https://aclanthology.org/2024.acl-long.110/",
+      "files": [
+        "kocmi.txt"
+      ]
+    }
+  },
+  "output_contract": {
+    "type": "object",
+    "properties": {
+      "背景": {
+        "type": "string"
+      },
+      "相关工作": {
+        "type": "string"
+      },
+      "研究空白": {
+        "type": "array"
+      },
+      "贡献": {
+        "type": "string"
+      },
+      "对比表": {
+        "type": "array"
+      },
+      "related_work_matrix": {
+        "type": "array"
+      },
+      "gaps": {
+        "type": "array"
+      },
+      "论断引用绑定": {
+        "type": "array"
+      },
+      "参考文献": {
+        "type": "object"
+      },
+      "draft": {
+        "type": "string",
+        "maxLength": 1200
+      }
+    }
+  },
+  "answer_requests": [
+    {
+      "question": "研究背景及核心问题是什么？",
+      "claim_ids": [
+        "background-1",
+        "background-2",
+        "background-3"
+      ]
+    },
+    {
+      "question": "Post 如何提高 BLEU 的可复现性，预处理有何影响？",
+      "parts": [
+        {
+          "claim_id": "related_work-1",
+          "excerpt": "用 SacreBLEU 统一预处理并记录参数"
+        },
+        {
+          "claim_id": "related_work-1",
+          "excerpt": "配置之间最多相差 1.8 BLEU 点"
+        }
+      ]
+    },
+    {
+      "question": "Lo 等人如何评估指标分差，阈值可否跨场景推广？",
+      "parts": [
+        {
+          "claim_id": "related_work-3",
+          "excerpt": "使用 WMT19-22 人评系统对"
+        },
+        {
+          "claim_id": "related_work-3",
+          "excerpt": "按指标分差用保序回归估计人评显著概率"
+        },
+        {
+          "claim_id": "related_work-3",
+          "excerpt": "经验阈值难以跨方向或领域推广"
+        }
+      ]
+    },
+    {
+      "question": "Callison-Burch 等人如何检验 BLEU，发现了什么？",
+      "parts": [
+        {
+          "claim_id": "related_work-1",
+          "excerpt": "构造 BLEU 同分变体并复核系统排序"
+        },
+        {
+          "claim_id": "related_work-1",
+          "excerpt": "阿译英人评第一的系统 BLEU 排名第六"
+        }
+      ]
+    },
+    {
+      "question": "Freitag 等人使用什么数据和评测，参考译文有何影响？",
+      "parts": [
+        {
+          "claim_id": "related_work-3",
+          "excerpt": "使用 WMT23 的系统输出和 MQM 评分"
+        },
+        {
+          "claim_id": "related_work-3",
+          "excerpt": "按指标分差估计 MQM 差异显著的概率"
+        },
+        {
+          "claim_id": "related_work-3",
+          "excerpt": "低质量参考译文削弱依赖参考的指标"
+        }
+      ]
+    },
+    {
+      "question": "已有分差分析留下了什么评测口径上的空白？",
+      "claim_ids": [
+        "gap-3",
+        "gap-4"
+      ]
+    },
+    {
+      "question": "Kocmi 等人提出了什么方法，报告了什么结果？",
+      "claim_ids": [
+        "contributions-1",
+        "contributions-2",
+        "contributions-3"
+      ]
+    },
+    {
+      "question": "Lo 等人与 Kocmi 等人的分差分析估计量有何差异？",
+      "parts": [
+        {
+          "claim_id": "related_work-3",
+          "excerpt": "按指标分差用保序回归估计人评显著概率"
+        },
+        {
+          "claim_id": "contributions-1"
+        }
+      ]
+    }
+  ],
+  "comparison_focus": {
+    "计分与人评的可比性": {
+      "post-2018-call": [
+        "方法",
+        "评测"
+      ],
+      "callison-burch-etal-2006-evaluating": [
+        "方法",
+        "评测"
+      ]
+    },
+    "排序的评测口径": {
+      "mathur-etal-2020-tangled": [
+        "评测",
+        "局限"
+      ],
+      "kocmi-etal-2021-ship": [
+        "方法",
+        "局限"
+      ]
+    },
+    "人评差异的显著性": {
+      "lo-etal-2023-beyond": [
+        "数据",
+        "方法",
+        "局限"
+      ],
+      "freitag-etal-2023-results": [
+        "数据",
+        "评测",
+        "局限"
+      ]
+    }
+  }
+}

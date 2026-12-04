@@ -1,0 +1,47 @@
+NIST E-Handbook / Background and Data
+https://itl.nist.gov/div898/handbook/pri/section6/pri611.htm
+  1. X1 = Number of wire turns : -1 = 90, +1 = 180
+  2. X2 = Wire winding distance: -1 = 0.38, +1 = 1.14
+  3. X3 = Wire gauge : -1 = 40, +1 = 48
+The experiment was run with the eight settings executed in random order. The following data resulted.
+
+NIST Dataplot / SPLETT3.DAT (header selections and complete measurement table)
+https://itl.nist.gov/div898/handbook/datasets/SPLETT3.DAT
+2**3 full factorial experiment (part of a larger experiment)
+Number of observations                   = 8
+Total number of variables per line image = 4
+Order of variables on a line image--
+   Response variable = probe impedance deltaz (ohms)
+   Factor 1 = number of wire turns  (2 levels: 90, 180)
+   Factor 2 = wire winding distance (2 levels: 0.38, 1.14) (inches)
+   Factor 3 = wire guage       (2 levels: 40, 48) (awg)
+    Y          X1        X2        X3
+  Probe      Number   Winding     Wire     Run
+Impedance   of Turns  Distance    Guage  Sequence
+
+
+
+
+
+
+
+
+
+
+NIST E-Handbook / Estimate Main and Interaction Effects
+https://www.itl.nist.gov/div898/handbook/pri/section6/pri615.htm
+Data from factorial designs with two levels can be analyzed using least-squares regression.
+         Mean       2.65875
+         X1         1.55125
+         X2        -0.43375
+         X3         0.10625
+         X1*X2      0.06375
+         X1*X3      0.12375
+         X2*X3      0.14875
+         X1*X2*X3   0.07125
+Because we fit the full model to the data, there are no degrees of freedom for error and no significance tests are available.
+
+NIST E-Handbook / Validate the Fitted Model
+https://www.itl.nist.gov/div898/handbook/pri/section6/pri619.htm
+\( \hat{Y} = 2.65875 + 1.55125 X_{1} - 0.43375 X_{2} \)
+The residual standard deviation for this model is 0.30429.

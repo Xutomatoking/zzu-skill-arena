@@ -1,0 +1,122 @@
+{
+  "references": [
+    {
+      "key": "oke1982energy",
+      "entry_type": "article",
+      "author": "Oke, T. R.",
+      "title": "The energetic basis of the urban heat island",
+      "journal": "Quarterly Journal of the Royal Meteorological Society",
+      "year": "1982",
+      "volume": "108",
+      "number": "455",
+      "pages": "1--24",
+      "doi": "10.1002/qj.49710845502"
+    },
+    {
+      "key": "stewart2012lcz",
+      "entry_type": "article",
+      "author": "Stewart, Iain D. and Oke, Timothy R.",
+      "title": "Local Climate Zones for Urban Temperature Studies",
+      "journal": "Bulletin of the American Meteorological Society",
+      "year": "2012",
+      "volume": "93",
+      "number": "12",
+      "pages": "1879--1900",
+      "doi": "10.1175/BAMS-D-11-00019.1"
+    },
+    {
+      "key": "shandas2019heat",
+      "entry_type": "article",
+      "author": "Shandas, Vivek and Voelkel, Jackson and Williams, Joseph and Hoffman, Jeremy",
+      "title": "Integrating Satellite and Ground Measurements for Predicting Locations of Extreme Urban Heat",
+      "journal": "Climate",
+      "year": "2019",
+      "volume": "7",
+      "number": "1",
+      "pages": "5",
+      "doi": "10.3390/cli7010005"
+    },
+    {
+      "key": "voogt2003thermal",
+      "entry_type": "article",
+      "author": "Voogt, J. A. and Oke, T. R.",
+      "title": "Thermal remote sensing of urban climates",
+      "journal": "Remote Sensing of Environment",
+      "year": "2003",
+      "volume": "86",
+      "number": "3",
+      "pages": "370--384",
+      "doi": "10.1016/S0034-4257(03)00079-8"
+    },
+    {
+      "key": "ziter2019canopy",
+      "entry_type": "article",
+      "author": "Ziter, Carly D. and Pedersen, Eric J. and Kucharik, Christopher J. and Turner, Monica G.",
+      "title": "Scale-dependent interactions between tree canopy cover and impervious surfaces reduce daytime urban heat during summer",
+      "journal": "Proceedings of the National Academy of Sciences",
+      "year": "2019",
+      "volume": "116",
+      "number": "15",
+      "pages": "7575--7580",
+      "doi": "10.1073/pnas.1817561116"
+    },
+    {
+      "key": "schwaab2021trees",
+      "entry_type": "article",
+      "author": "Schwaab, Jonas and Meier, Ronny and Mussetti, Gianluca and Seneviratne, Sonia and Bürgi, Christine and Davin, Edouard L.",
+      "title": "The role of urban trees in reducing land surface temperatures in European cities",
+      "journal": "Nature Communications",
+      "year": "2021",
+      "volume": "12",
+      "pages": "6763",
+      "doi": "10.1038/s41467-021-26768-w"
+    },
+    {
+      "key": "demuzere2019europe",
+      "entry_type": "article",
+      "author": "Demuzere, Matthias and Bechtel, Benjamin and Middel, Ariane and Mills, Gerald",
+      "title": "Mapping Europe into local climate zones",
+      "journal": "PLOS ONE",
+      "year": "2019",
+      "volume": "14",
+      "number": "4",
+      "pages": "e0214474",
+      "doi": "10.1371/journal.pone.0214474"
+    },
+    {
+      "key": "hsu2021exposure",
+      "entry_type": "article",
+      "author": "Hsu, Angel and Sheriff, Glenn and Chakraborty, Tirthankar and Manya, Diego",
+      "title": "Disproportionate exposure to urban heat island intensity across major US cities",
+      "journal": "Nature Communications",
+      "year": "2021",
+      "volume": "12",
+      "pages": "2721",
+      "doi": "10.1038/s41467-021-22799-5"
+    },
+    {
+      "key": "oke1982energy_export",
+      "entry_type": "article",
+      "author": "Oke, T. R.",
+      "title": "THE ENERGETIC BASIS OF THE URBAN HEAT ISLAND",
+      "journal": "Quarterly Journal of the Royal Meteorological Society",
+      "year": "1982",
+      "volume": "108",
+      "number": "455",
+      "pages": "1--24",
+      "doi": "https://doi.org/10.1002/qj.49710845502"
+    },
+    {
+      "key": "shandas2019heat_export",
+      "entry_type": "article",
+      "author": "Shandas, Vivek and Voelkel, Jackson and Williams, Joseph and Hoffman, Jeremy",
+      "title": "integrating satellite and ground measurements for predicting locations of extreme urban heat",
+      "journal": "Climate",
+      "year": "2019",
+      "volume": "7",
+      "number": "1",
+      "pages": "5",
+      "doi": "10.3390/CLI7010005"
+    }
+  ]
+}

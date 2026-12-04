@@ -1,0 +1,68 @@
+{
+  "sections": [
+    {
+      "heading": "数据与分析方法",
+      "section": "methods",
+      "paragraphs": [
+        {
+          "text": "PlantGrowth 数据框包含 30 条观测和 2 个变量。以 weight（干重）为响应变量，按公式 weight ~ group 拟合线性模型，再对拟合结果执行单因素方差分析。",
+          "sources": ["E2", "E4", "E7", "E10"],
+          "subject": "线性模型公式",
+          "value": "weight ~ group",
+          "checks": ["evaluation"]
+        },
+        {
+          "text": "数据构造代码将 group 的因子水平范围设为 1:3。",
+          "sources": ["E11"],
+          "subject": "PlantGrowth 的 group 因子水平",
+          "value": "1:3",
+          "unit": "dimensionless"
+        },
+        {
+          "text": "group 的标签按因子水平顺序设为 \"ctrl\", \"trt1\", \"trt2\"。",
+          "sources": ["E12"],
+          "subject": "PlantGrowth 的 group 因子标签",
+          "value": "\"ctrl\", \"trt1\", \"trt2\""
+        }
+      ]
+    },
+    {
+      "heading": "组间比较与适用范围",
+      "section": "experiments",
+      "paragraphs": [
+        {
+          "text": "以 ctrl 为对照，比较 trt1、trt2 的同一指标 weight。按原表顺序，ctrl 组的记录为 4.17、5.58、5.18、6.11、4.5、4.61、5.17、4.53、5.33、5.14。trt1 组的记录为 4.81、4.17、4.41、3.59、5.87、3.83、6.03、4.89、4.32、4.69。trt2 组的记录为 6.31、5.12、5.54、5.5、5.37、5.29、4.92、6.15、5.8、5.26。",
+          "sources": ["E7", "E8", "E9", "E10", "E11", "E12"]
+        },
+        {
+          "text": "复算方差分析时，应保留原始干重观测与分组之间的对应关系。若在不同温度下重新栽培，原表干重记录不足以检验温度是否改变组间差异。",
+          "sources": ["E4", "E7", "E8", "E9", "E10", "E11", "E12"]
+        }
+      ]
+    }
+  ],
+  "six_elements": {
+    "steps": ["P1"],
+    "settings": ["P2", "P3"],
+    "parameters": ["P1", "P2", "P3"],
+    "dataset": ["P1"],
+    "controls": ["P4"],
+    "reproducibility": ["P5"]
+  },
+  "comparisons": ["P4"],
+  "limitations": [
+    {
+      "paragraph": "P5",
+      "scenario": "若在不同温度下重新栽培",
+      "effect": "原表干重记录不足以检验温度是否改变组间差异",
+      "inference": true
+    }
+  ],
+  "uncertainty": [
+    {
+      "item": "原栽培与干重测量条件",
+      "reason": "重做栽培实验需要温度、样本来源、烘干终点、称量单位和校准记录。",
+      "owner": "原栽培实验负责人"
+    }
+  ]
+}

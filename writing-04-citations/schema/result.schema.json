@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Reference and Citation Manager result",
+  "type": "object",
+  "required": [
+    "case_id",
+    "status",
+    "sources",
+    "uncertainty",
+    "change_log"
+  ],
+  "properties": {
+    "case_id": {
+      "description": "Preserved case identifier; may be a string, number, or null when the input is invalid."
+    },
+    "status": {
+      "type": "string",
+      "enum": ["success", "partial", "failed", "refused"]
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "uncertainty": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "change_log": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "answers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["question", "answer", "evidence"],
+        "properties": {
+          "question": {"type": "string", "minLength": 1},
+          "answer": {"type": "string", "minLength": 1},
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["file", "line", "quote"],
+              "properties": {
+                "file": {"type": "string", "minLength": 1},
+                "line": {"type": "integer", "minimum": 1},
+                "quote": {"type": "string", "minLength": 1}
+              }
+            }
+          }
+        }
+      }
+    },
+    "citations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["sentence_text", "bibkey", "basis", "confidence"],
+        "properties": {
+          "sentence_id": {"type": "string"},
+          "sentence_text": {"type": ["string", "null"]},
+          "bibkey": {"type": ["string", "null"]},
+          "placement": {"enum": ["sentence", "paragraph_end_fallback"]},
+          "action": {"type": "string"},
+          "basis": {},
+          "confidence": {"enum": ["high", "low", "medium", "ambiguous", "unverified"]},
+          "binding_source": {"const": "agent"},
+          "library_number": {"type": "integer", "minimum": 1},
+          "evidence": {"$ref": "#/$defs/evidence"}
+        }
+      }
+    },
+    "numbering_map": {
+      "type": "object",
+      "description": "Complete old-to-new map for one manuscript, or source-file-to-map entries for multiple manuscripts."
+    },
+    "library_numbering_map": {
+      "type": "object",
+      "additionalProperties": {"type": "integer", "minimum": 1}
+    },
+    "renumbering": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "old_to_new": {"type": "object"},
+          "continuous": {"type": "boolean"},
+          "cross_references_resolved": {"type": "boolean"}
+        }
+      }
+    },
+    "deduplication": {"type": "object"},
+    "conversion": {"type": "object"},
+    "verification": {"type": "object"},
+    "documents": {"type": "array"},
+    "libraries": {"type": "array"},
+    "errors": {"type": "array"}
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "required": ["source_file", "char_start", "char_end", "quote"],
+      "properties": {
+        "source_file": {"type": "string"},
+        "line": {"type": "integer", "minimum": 1},
+        "char_start": {"type": "integer", "minimum": 0},
+        "char_end": {"type": "integer", "minimum": 0},
+        "quote": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "source": {
+      "type": "object",
+      "required": ["source_file", "sha256", "char_count", "evidence"],
+      "properties": {
+        "source_file": {"type": "string"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "char_count": {"type": "integer", "minimum": 0},
+        "evidence": {"$ref": "#/$defs/evidence"}
+      },
+      "additionalProperties": true
+    }
+  }
+}
