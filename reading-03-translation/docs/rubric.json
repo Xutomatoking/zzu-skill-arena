@@ -1,0 +1,110 @@
+{
+  "source": "https://play.bohrium.com/api/challenges/product-arena-01-5a9928c1",
+  "source_field": "content",
+  "base_total": 100,
+  "criteria": [
+    {
+      "name": "实际效果",
+      "points": 40,
+      "items": [
+        {
+          "name": "任务完成度",
+          "points": 15
+        },
+        {
+          "name": "结果正确性",
+          "points": 15
+        },
+        {
+          "name": "结果完整性",
+          "points": 5
+        },
+        {
+          "name": "结果可核验性",
+          "points": 5
+        }
+      ]
+    },
+    {
+      "name": "使用增益",
+      "points": 25,
+      "items": [
+        {
+          "name": "质量增益",
+          "points": 15
+        },
+        {
+          "name": "效率增益",
+          "points": 5
+        },
+        {
+          "name": "增益可验证性",
+          "points": 5
+        }
+      ]
+    },
+    {
+      "name": "创新增益",
+      "points": 15,
+      "items": [
+        {
+          "name": "新增能力",
+          "points": 5
+        },
+        {
+          "name": "方法改进",
+          "points": 5
+        },
+        {
+          "name": "创新证据",
+          "points": 5
+        }
+      ]
+    },
+    {
+      "name": "可靠体验",
+      "points": 10,
+      "items": [
+        {
+          "name": "调用与易用性",
+          "points": 3
+        },
+        {
+          "name": "运行稳定性",
+          "points": 4
+        },
+        {
+          "name": "异常处理",
+          "points": 3
+        }
+      ]
+    },
+    {
+      "name": "生态贡献",
+      "points": 10,
+      "items": [
+        {
+          "name": "文档完整性",
+          "points": 3
+        },
+        {
+          "name": "资源可复用性",
+          "points": 4
+        },
+        {
+          "name": "分享推广价值",
+          "points": 3
+        }
+      ]
+    }
+  ],
+  "bonus": {
+    "name": "GitHub 公开作品链接",
+    "points": 5
+  },
+  "budget": {
+    "model_requests": 64,
+    "seconds": 900,
+    "tokens_per_response": 16384
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "segments": {
+    "example-1": {
+      "target": "采用[[T1]]求解方程 [[L2]]。",
+      "terms": ["finite element method=有限元法"],
+      "rationale": "用“采用”引出求解方法，保留方程编号。"
+    },
+    "example-2": {
+      "target": "[[T1]]的计算结果见图 [[L2]]。",
+      "terms": ["finite element method=有限元法"],
+      "rationale": "用“见图”保留原文的交叉引用。"
+    },
+    "example-3": {
+      "target": "The correction is given by Eq. (?).",
+      "terms": [],
+      "rationale": "原文方程编号缺失，无法确定引用对象。",
+      "untranslated": true
+    }
+  }
+}

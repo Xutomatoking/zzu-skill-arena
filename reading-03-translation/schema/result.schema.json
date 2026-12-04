@@ -1,0 +1,96 @@
+{
+  "type": "object",
+  "required": [
+    "case_id",
+    "status",
+    "paragraphs",
+    "alignment",
+    "glossary",
+    "translation_stats",
+    "rationale",
+    "sources",
+    "uncertainty",
+    "change_log",
+    "contract",
+    "_contract_report"
+  ],
+  "properties": {
+    "case_id": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "success",
+        "partial",
+        "failed"
+      ]
+    },
+    "paragraphs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "paragraph_id",
+          "translated_id",
+          "source_text",
+          "target_text",
+          "source_ranges",
+          "target_char_range"
+        ]
+      }
+    },
+    "alignment": {
+      "type": "array"
+    },
+    "glossary": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "translation_stats": {
+      "type": "object",
+      "required": ["translated_segments", "untranslated", "term_count", "char_ratio"],
+      "properties": {
+        "translated_segments": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "有译文且未直接复用原文正文的段落数。"
+        },
+        "untranslated": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "总段落数减去已译段落数。"
+        },
+        "term_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "术语矩阵中至少匹配一次的原文术语种数。"
+        },
+        "char_ratio": {
+          "type": "number",
+          "minimum": 0,
+          "description": "已译段落的译文总字符数除以所有段落的原文总字符数，不含段间分隔符。"
+        }
+      }
+    },
+    "rationale": {
+      "type": "array"
+    },
+    "sources": {
+      "type": "array"
+    },
+    "uncertainty": {
+      "type": "array"
+    },
+    "change_log": {
+      "type": "array"
+    },
+    "contract": {
+      "type": "object"
+    },
+    "_contract_report": {
+      "type": "object"
+    }
+  }
+}

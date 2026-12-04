@@ -1,0 +1,60 @@
+{
+  "case_id": "arxiv-2612.02449-supplement-2-3",
+  "source_pdf": "paper.pdf",
+  "source_url": "https://arxiv.org/abs/2612.02449",
+  "scope": "补充材料第 2、3 节和补充图 1 图注，共 5 个文本单元。",
+  "units": [
+    {
+      "blocks": [
+        "p010b002"
+      ],
+      "section": "第 2 节",
+      "kind": "heading"
+    },
+    {
+      "blocks": [
+        "p010b003"
+      ],
+      "section": "第 2 节",
+      "kind": "body",
+      "literals": [
+        "CsBaTi3F12",
+        "θ = −41.9 K",
+        "S = 1/2"
+      ]
+    },
+    {
+      "blocks": [
+        "p010b004"
+      ],
+      "section": "第 3 节",
+      "kind": "heading"
+    },
+    {
+      "blocks": [
+        "p010b005"
+      ],
+      "section": "第 3 节",
+      "kind": "body"
+    },
+    {
+      "blocks": [
+        "p010b036"
+      ],
+      "section": "补充图 1",
+      "kind": "caption",
+      "literals": [
+        "CsBaTi3F12"
+      ]
+    }
+  ],
+  "output_contract": [
+    "双语段落",
+    "对齐矩阵",
+    "术语表",
+    "译法依据",
+    "术语一致性报告",
+    "引文",
+    "修改记录"
+  ]
+}
