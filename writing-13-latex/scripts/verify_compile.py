@@ -8,6 +8,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+import contextlib
 from pathlib import Path
 
 from check_tex import check_project, template_files
@@ -123,6 +124,16 @@ def _ensure_tex_env():
     os.environ["PATH"] = path
 
 
+
+@contextlib.contextmanager
+def _SafeTemp(work):
+    """固定构建目录；避免临时目录在受限环境下被拒写。"""
+    path = Path(work) / "latex-build"
+    path.mkdir(parents=True, exist_ok=True)
+    try:
+        yield path
+    finally:
+        pass
 def verify(main, work, passes=3, engine=None, *, static=None, pdf_target=None, assets=None):
     main, work = main.resolve(), work.resolve()
     work.mkdir(parents=True, exist_ok=True)
@@ -163,7 +174,7 @@ def verify(main, work, passes=3, engine=None, *, static=None, pdf_target=None, a
     report["unverified_reason"] = "TeX did not produce a verified deliverable PDF."
     bibtex = shutil.which("bibtex") if needs_bibtex else None
     stem = main.stem
-    with tempfile.TemporaryDirectory(prefix="latex-", dir=work) as scratch:
+    with _SafeTemp(work) as scratch:
         build = Path(scratch)
         platform_work = build / "platform"
         is_platform = engine == "latex-compiler"
@@ -311,5 +322,8 @@ def main():
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+
+
 
 
