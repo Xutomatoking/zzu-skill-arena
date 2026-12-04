@@ -1,0 +1,424 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "StructuredLiteratureNotes",
+  "type": "object",
+  "required": ["case_id", "status", "paper", "text_processing", "toc", "sections", "conditions", "evidence", "card", "study", "comparisons", "coverage", "evidence_report", "uncertainty"],
+  "properties": {
+    "case_id": {"type": "string"},
+    "status": {"$ref": "#/definitions/run_status"},
+    "run": {
+      "type": "object",
+      "properties": {
+        "model": {"type": "string"},
+        "model_version": {"type": "string"},
+        "temperature": {"type": ["number", "null"]},
+        "prompt_sha256": {"type": "string"},
+        "parser_version": {"type": "string"}
+      }
+    },
+    "paper": {
+      "type": "object",
+      "required": ["title"],
+      "properties": {
+        "source_sha256": {"type": "string"},
+        "doi": {"type": ["string", "null"]},
+        "title": {"type": "string"},
+        "authors": {"type": "array", "items": {"type": "string"}},
+        "venue": {"type": ["string", "null"]},
+        "year": {"type": ["number", "null"]},
+        "language": {"type": "string"},
+        "doc_type": {"type": "string"}
+      }
+    },
+    "text_processing": {
+      "type": "object",
+      "required": ["normalization", "whitespace", "hyphenation", "cross_page", "canonical_stored"],
+      "properties": {
+        "normalization": {"type": "string"},
+        "whitespace": {"type": "string"},
+        "hyphenation": {"type": "string"},
+        "cross_page": {"type": "string"},
+        "canonical_stored": {"type": "boolean"},
+        "note": {"type": "string"}
+      }
+    },
+    "toc": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["section_id", "level", "title"],
+        "properties": {
+          "section_id": {"type": "string"},
+          "source_id": {"type": "string", "minLength": 1},
+          "level": {"type": "integer", "minimum": 1},
+          "number": {"type": "string"},
+          "title": {"type": "string"},
+          "pdf_page_start": {"type": "integer"},
+          "pdf_page_end": {"type": "integer"},
+          "order": {"type": "integer"}
+        }
+      }
+    },
+    "excluded_sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["section_id", "reason"],
+        "properties": {
+          "section_id": {"type": "string"},
+          "reason": {"type": "string"}
+        }
+      }
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["section_id", "title", "key_points"],
+        "properties": {
+          "section_id": {"type": "string"},
+          "source_id": {"type": "string", "minLength": 1},
+          "title": {"type": "string"},
+          "level": {"type": "integer"},
+          "pdf_page_start": {"type": "integer"},
+          "pdf_page_end": {"type": "integer"},
+          "excluded": {"type": "boolean"},
+          "excluded_reason": {"type": ["string", "null"]},
+          "purpose": {"type": ["string", "null"]},
+          "key_points": {"type": "array", "items": {"$ref": "#/definitions/key_point"}},
+          "transition": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "conditions": {"type": "array", "items": {"$ref": "#/definitions/condition"}},
+    "evidence": {"type": "array", "items": {"$ref": "#/definitions/evidence"}},
+    "card": {
+      "type": "object",
+      "required": ["research_question", "external_dataset", "methods", "findings", "conclusions", "limitations"],
+      "properties": {
+        "research_question": {"$ref": "#/definitions/assertion"},
+        "external_dataset": {"$ref": "#/definitions/assertion"},
+        "methods": {
+          "type": "object",
+          "properties": {
+            "items": {"type": "array", "items": {"$ref": "#/definitions/named_item"}},
+            "status": {"$ref": "#/definitions/status"}
+          }
+        },
+        "findings": {"type": "array", "items": {"$ref": "#/definitions/finding"}},
+        "main_results": {
+          "oneOf": [
+            {"const": "not_reported"},
+            {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 2,
+              "items": {
+                "type": "object",
+                "required": ["evidence_id", "paragraph_id", "char_start", "char_end", "quote"],
+                "properties": {
+                  "evidence_id": {"type": "string"},
+                  "paragraph_id": {"type": "string"},
+                  "char_start": {"type": "integer", "minimum": 0},
+                  "char_end": {"type": "integer", "minimum": 1},
+                  "quote": {"type": "string", "minLength": 1}
+                }
+              }
+            }
+          ]
+        },
+        "conclusions": {"$ref": "#/definitions/assertion"},
+        "limitations": {"$ref": "#/definitions/assertion"}
+      }
+    },
+    "study": {
+      "type": "object",
+      "required": ["study_id"],
+      "properties": {
+        "study_id": {"type": "string"},
+        "design": {"type": ["string", "null"]},
+        "population_or_material_system": {"type": ["string", "null"]},
+        "intervention_or_exposure": {"type": ["string", "null"]},
+        "comparator": {"type": ["string", "null"]},
+        "analysis_unit": {"type": ["string", "null"]},
+        "sample_size": {
+          "type": "object",
+          "properties": {
+            "total": {"$ref": "#/definitions/valued"},
+            "groups": {"type": "array", "items": {"$ref": "#/definitions/group"}}
+          }
+        },
+        "status": {"$ref": "#/definitions/status"},
+        "reason": {"type": ["string", "null"]}
+      }
+    },
+    "comparisons": {"type": "array", "items": {"$ref": "#/definitions/comparison"}},
+    "comparison_title": {"enum": ["跨论文对比", "同文内部对比"]},
+    "comparison": {
+      "type": "array",
+      "items": {"type": "object", "required": ["论文", "研究问题", "方法", "数据", "主要发现", "局限"]}
+    },
+    "coverage": {
+      "type": "object",
+      "properties": {
+        "toc_count": {"type": "integer"},
+        "section_count": {"type": "integer"},
+        "excluded_count": {"type": "integer"},
+        "sections_covered": {"type": "integer", "minimum": 0},
+        "paragraphs_cited": {"type": "integer", "minimum": 0},
+        "quote_verified_pct": {"type": "number", "minimum": 0, "maximum": 100},
+        "elements": {
+          "type": "object",
+          "properties": {
+            "research_question": {"enum": ["covered", "missing", "not_reported", "not_applicable"]},
+            "main_methods": {"enum": ["covered", "missing", "not_reported", "not_applicable"]},
+            "main_results": {"enum": ["covered", "missing", "not_reported", "not_applicable"]},
+            "conclusions": {"enum": ["covered", "missing", "not_reported", "not_applicable"]},
+            "author_limitations": {"enum": ["covered", "missing", "not_reported", "not_applicable"]}
+          }
+        }
+      }
+    },
+    "evidence_report": {
+      "type": "object",
+      "required": ["quote_match", "locator_valid", "structural_coverage", "claim_support"],
+      "properties": {
+        "quote_match": {"$ref": "#/definitions/auto_check"},
+        "locator_valid": {"$ref": "#/definitions/auto_check"},
+        "structural_coverage": {"$ref": "#/definitions/auto_check"},
+        "claim_support": {
+          "type": "object",
+          "required": ["status"],
+          "properties": {
+            "status": {"enum": ["not_evaluated", "reviewed", "failed"]},
+            "reviewer": {"type": ["string", "null"]},
+            "sample_scope": {"type": ["string", "null"]},
+            "result": {"type": ["string", "null"]},
+            "note": {"type": ["string", "null"]}
+          }
+        }
+      }
+    },
+    "uncertainty": {
+      "type": "object",
+      "properties": {
+        "unreported": {"type": "array", "items": {"type": "string"}},
+        "undetermined": {"type": "array", "items": {"type": "string"}},
+        "conflicts": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "change_log": {"type": "object", "properties": {"mode": {"type": "string"}, "note": {"type": "string"}}}
+  },
+  "definitions": {
+    "run_status": {"enum": ["success", "partial", "undetermined", "failed"]},
+    "status": {"enum": ["reported", "not_reported", "undetermined", "not_applicable"]},
+
+    "key_point": {
+      "type": "object",
+      "required": ["key_point_id", "type", "text", "status"],
+      "properties": {
+        "key_point_id": {"type": "string"},
+        "type": {"enum": ["background", "gap", "research_question", "method", "condition", "finding", "conclusion", "limitation", "definition"]},
+        "text": {"type": ["string", "null"]},
+        "text_original": {"type": ["string", "null"]},
+        "paragraph_id": {"type": "string"},
+        "quote": {"type": "string", "minLength": 1},
+        "char_start": {"type": "integer", "minimum": 0},
+        "char_end": {"type": "integer", "minimum": 1},
+        "language": {"type": ["string", "null"]},
+        "status": {"$ref": "#/definitions/status"},
+        "reason": {"type": ["string", "null"]},
+        "condition_ids": {"type": "array", "items": {"type": "string"}},
+        "evidence_ids": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+
+    "assertion": {
+      "type": "object",
+      "required": ["text", "status"],
+      "properties": {
+        "text": {"type": ["string", "null"]},
+        "text_original": {"type": ["string", "null"]},
+        "language": {"type": ["string", "null"]},
+        "status": {"$ref": "#/definitions/status"},
+        "reason": {"type": ["string", "null"]},
+        "search_scope": {"type": ["string", "null"]},
+        "key_point_ids": {"type": "array", "items": {"type": "string"}},
+        "evidence_ids": {"type": "array", "items": {"type": "string"}}
+      },
+      "allOf": [
+        {"if": {"properties": {"status": {"const": "not_reported"}}, "required": ["status"]},
+         "then": {"required": ["reason", "search_scope"]}},
+        {"if": {"properties": {"status": {"const": "undetermined"}}, "required": ["status"]},
+         "then": {"required": ["reason"]}},
+        {"if": {"properties": {"status": {"const": "not_applicable"}}, "required": ["status"]},
+         "then": {"required": ["reason"]}}
+      ]
+    },
+
+    "named_item": {
+      "type": "object",
+      "required": ["item_id", "text", "status"],
+      "properties": {
+        "item_id": {"type": "string"},
+        "text": {"type": ["string", "null"]},
+        "text_original": {"type": ["string", "null"]},
+        "language": {"type": ["string", "null"]},
+        "status": {"$ref": "#/definitions/status"},
+        "reason": {"type": ["string", "null"]},
+        "key_point_ids": {"type": "array", "items": {"type": "string"}},
+        "evidence_ids": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+
+    "finding": {
+      "type": "object",
+      "required": ["finding_id", "text", "status", "condition_ids"],
+      "properties": {
+        "finding_id": {"type": "string"},
+        "text": {"type": ["string", "null"]},
+        "text_original": {"type": ["string", "null"]},
+        "language": {"type": ["string", "null"]},
+        "status": {"$ref": "#/definitions/status"},
+        "reason": {"type": ["string", "null"]},
+        "condition_ids": {"type": "array", "items": {"type": "string"}},
+        "key_point_ids": {"type": "array", "items": {"type": "string"}},
+        "evidence_ids": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+
+    "condition": {
+      "type": "object",
+      "required": ["condition_id", "type", "text", "status"],
+      "properties": {
+        "condition_id": {"type": "string"},
+        "type": {"enum": ["sample_size", "environment", "population", "intervention", "comparator", "scope", "assumption"]},
+        "text": {"type": ["string", "null"]},
+        "value": {"type": ["string", "number", "null"]},
+        "unit": {"type": ["string", "null"]},
+        "status": {"$ref": "#/definitions/status"},
+        "reason": {"type": ["string", "null"]},
+        "search_scope": {"type": ["string", "null"]},
+        "evidence_ids": {"type": "array", "items": {"type": "string"}}
+      },
+      "allOf": [
+        {"if": {"properties": {"status": {"const": "reported"}}, "required": ["status"]},
+         "then": {"required": ["evidence_ids"], "properties": {"evidence_ids": {"minItems": 1}}}},
+        {"if": {"properties": {"status": {"const": "not_reported"}}, "required": ["status"]},
+         "then": {"required": ["reason", "search_scope"]}},
+        {"if": {"properties": {"status": {"const": "not_applicable"}}, "required": ["status"]},
+         "then": {"required": ["reason"]}},
+        {"if": {"properties": {"status": {"const": "undetermined"}}, "required": ["status"]},
+         "then": {"required": ["reason"]}}
+      ]
+    },
+
+    "evidence": {
+      "type": "object",
+      "required": ["evidence_id", "source_sha256", "locator_type"],
+      "properties": {
+        "evidence_id": {"type": "string"},
+        "source_sha256": {"type": "string"},
+        "source_id": {"type": "string", "minLength": 1},
+        "locator_type": {"enum": ["paragraph", "table_cell", "figure_caption", "equation", "supplement"]},
+        "pdf_page_index": {"type": ["integer", "null"], "minimum": 1},
+        "printed_page": {"type": ["integer", "null"]},
+        "section_id": {"type": "string"},
+        "paragraph_id": {"type": "string"},
+        "char_start": {"type": "integer"},
+        "char_end": {"type": "integer"},
+        "quote": {"type": "string"},
+        "table_id": {"type": "string"},
+        "row_id": {"type": "string"},
+        "column_id": {"type": "string"},
+        "cell_coords": {"type": "string"},
+        "figure_id": {"type": "string"},
+        "caption_paragraph_id": {"type": "string"},
+        "equation_id": {"type": "string"},
+        "file_id": {"type": "string"},
+        "internal_locator": {"type": "string"}
+      },
+      "allOf": [
+        {"if": {"properties": {"locator_type": {"const": "paragraph"}}, "required": ["locator_type"]},
+         "then": {"required": ["pdf_page_index", "paragraph_id", "char_start", "char_end", "quote"]}},
+        {"if": {"properties": {"locator_type": {"const": "table_cell"}}, "required": ["locator_type"]},
+         "then": {"required": ["table_id", "row_id", "column_id"]}},
+        {"if": {"properties": {"locator_type": {"const": "figure_caption"}}, "required": ["locator_type"]},
+         "then": {"required": ["figure_id", "caption_paragraph_id"]}},
+        {"if": {"properties": {"locator_type": {"const": "equation"}}, "required": ["locator_type"]},
+         "then": {"anyOf": [{"required": ["equation_id"]}, {"required": ["pdf_page_index", "char_start", "char_end"]}]}},
+        {"if": {"properties": {"locator_type": {"const": "supplement"}}, "required": ["locator_type"]},
+         "then": {"required": ["file_id", "internal_locator"]}}
+      ]
+    },
+
+    "valued": {
+      "type": "object",
+      "required": ["value", "status"],
+      "properties": {
+        "value": {"type": ["string", "number", "null"]},
+        "unit": {"type": ["string", "null"]},
+        "status": {"$ref": "#/definitions/status"},
+        "reason": {"type": ["string", "null"]},
+        "evidence_ids": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+
+    "group": {
+      "type": "object",
+      "required": ["group_id", "label", "status"],
+      "properties": {
+        "group_id": {"type": "string"},
+        "label": {"type": "string"},
+        "value": {"type": ["string", "number", "null"]},
+        "unit": {"type": ["string", "null"]},
+        "status": {"$ref": "#/definitions/status"},
+        "reason": {"type": ["string", "null"]},
+        "evidence_ids": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+
+    "comparison": {
+      "type": "object",
+      "required": ["comparison_id", "outcome", "status"],
+      "properties": {
+        "comparison_id": {"type": "string"},
+        "label": {"type": "string"},
+        "outcome": {
+          "type": "object",
+          "properties": {
+            "name": {"type": ["string", "null"]},
+            "definition": {"type": ["string", "null"]},
+            "unit": {"type": ["string", "null"]},
+            "timepoint": {"type": ["string", "null"]},
+            "status": {"$ref": "#/definitions/status"}
+          }
+        },
+        "effect_measure": {"type": ["string", "null"]},
+        "estimate": {"type": ["number", "string", "null"]},
+        "ci_low": {"type": ["number", "string", "null"]},
+        "ci_high": {"type": ["number", "string", "null"]},
+        "ci_level": {"type": ["number", "null"]},
+        "se": {"type": ["number", "string", "null"]},
+        "p_value": {"type": ["number", "string", "null"]},
+        "raw_statistics": {"type": ["string", "null"]},
+        "condition_ids": {"type": "array", "items": {"type": "string"}},
+        "evidence_ids": {"type": "array", "items": {"type": "string"}},
+        "status": {"$ref": "#/definitions/status"},
+        "reason": {"type": ["string", "null"]}
+      }
+    },
+
+    "auto_check": {
+      "type": "object",
+      "required": ["status", "checked", "passed", "failed"],
+      "properties": {
+        "status": {"enum": ["pass", "fail", "not_run"]},
+        "checked": {"type": "integer"},
+        "passed": {"type": "integer"},
+        "failed": {"type": "integer"},
+        "note": {"type": "string"}
+      }
+    }
+  }
+}

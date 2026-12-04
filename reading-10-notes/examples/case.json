@@ -1,0 +1,16 @@
+{
+  "case_id": "example-interface",
+  "output_contract": [
+    "问题",
+    "方法",
+    "数据",
+    "结论",
+    "局限",
+    "可复用点",
+    "章节笔记",
+    "证据链",
+    "comparison",
+    "coverage"
+  ],
+  "title": "Cost effective synthesis of LiFePO4 cathodes using iron metal precursor"
+}
