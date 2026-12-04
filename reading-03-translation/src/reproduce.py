@@ -14,6 +14,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import pdfblocks
 from contract_map import resolve, walk_contract
+import fallback
 from selfcheck import check
 from table_extract import extract_tables
 
@@ -35,19 +36,6 @@ SENTENCE_BREAK = re.compile(r"(?<=[.!?])\s+(?=[A-Z])")
 CANDIDATE_TERM = re.compile(r"\b(?:[A-Z]{2,}|[A-Za-z]{3,}(?:[-‐‑–][A-Za-z]{3,})+|[A-Za-z]{7,})\b")
 COMMON_WORDS = {"according", "another", "between", "different", "following", "however",
                 "including", "respectively", "several", "therefore", "through", "without"}
-PROVISIONAL_PREFIX = "【待复核直译】"
-SHORT_PHRASE = r"([^\n.!?;:]+?)"
-SHORT_TRANSLATIONS = (
-    (rf"determination of (?:the )?{SHORT_PHRASE}", "{}的测定"),
-    (rf"additional {SHORT_PHRASE} results", "补充的 {} 结果"),
-    (r"experimental details", "实验细节"),
-    (r"computational details", "计算细节"),
-    (r"results and discussion", "结果与讨论"),
-    (rf"{SHORT_PHRASE} is shown in {SHORT_PHRASE}\.", "{}见 {}。"),
-    (rf"{SHORT_PHRASE} is listed in {SHORT_PHRASE}\.", "{}列于 {}。"),
-)
-
-
 def read_json(path):
     data = json.loads(path.read_text(encoding="utf-8-sig"))
     if not isinstance(data, dict):
@@ -81,8 +69,9 @@ def select_pdf(folder, case):
     return case_path(folder, files[0].relative_to(folder))
 
 
-def make_slots(text, glossary, extra):
-    spans = [(m.start(), m.end(), "L", m[0]) for m in LITERAL.finditer(text)]
+def make_slots(text, glossary, extra, fallback_literals=False):
+    patterns = (LITERAL, fallback.LITERALS) if fallback_literals else (LITERAL,)
+    spans = [(m.start(), m.end(), "L", m[0]) for pattern in patterns for m in pattern.finditer(text)]
     for literal in extra:
         matches = list(re.finditer(re.escape(literal), text)) if literal else []
         if not matches:
@@ -113,7 +102,7 @@ def make_slots(text, glossary, extra):
     return "".join(masked), values
 
 
-def source_units(index, case, uncertainty, glossary, pdf):
+def source_units(index, case, uncertainty, glossary, pdf, fallback_literals=False):
     blocks = {b["block_id"]: b for b in index["blocks"]}
     ids = list(blocks)
     groups = case.get("units")
@@ -135,7 +124,7 @@ def source_units(index, case, uncertainty, glossary, pdf):
         if not anchors:
             raise ValueError("段落没有区块")
         text = "\n".join(a["quote"] for a in anchors)
-        masked, slots = make_slots(text, glossary, group.get("literals", []))
+        masked, slots = make_slots(text, glossary, group.get("literals", []), fallback_literals)
         unit = {
             "paragraph_id": "+".join(group["blocks"]),
             "section": group.get("section", "未分节"), "kind": group.get("kind", "body"),
@@ -184,14 +173,13 @@ def audit_terms(units, paragraphs, glossary, uncertainty, awaiting_translation=F
         pid = unit["paragraph_id"]
         terms = Counter((normalize("NFKC", s["source"]).casefold(), s["target"])
                         for s in unit["slots"].values() if s["kind"] == "T")
-        occurrences = Counter(m[0] for m in matcher.finditer(
-            "" if awaiting_translation else row["target_text"] or ""
-        ))
+        translated = not awaiting_translation and not row.get("untranslated") and row["target_text"] is not None
+        occurrences = Counter(m[0] for m in matcher.finditer(row["target_text"] if translated else ""))
         for source, target in glossary.items():
             cell = matrix[position, keys[source], target]
             expected = terms[keys[source], target]
             actual = occurrences[target]
-            cell["paragraphs_checked"] += not awaiting_translation and row["target_text"] is not None
+            cell["paragraphs_checked"] += translated
             cell["expected"] += expected
             cell["actual"] += actual
             cell["matched"] += min(expected, actual)
@@ -221,10 +209,14 @@ def draft_issue(text, rationale, expected):
     return None
 
 
+class DraftBatchMismatch(ValueError):
+    """译稿指向另一翻译批次。"""
+
+
 def load_draft(path, plan_hash, units, baseline):
     response = read_json(path)
     if response.get("plan_sha256") != plan_hash:
-        raise ValueError("译文批次与当前原文、分段或术语表不匹配。")
+        raise DraftBatchMismatch("译文批次与当前原文、分段或术语表不匹配。")
     draft = response.get("translations")
     if not isinstance(draft, dict) or set(draft) - {u["paragraph_id"] for u in units}:
         raise ValueError("译文包含无效段落标识。")
@@ -255,23 +247,26 @@ def candidate_terms(units):
     return [spellings[key] for key, _ in counts.most_common(24)]
 
 
-def provisional_translation(unit):
-    if len(unit["source_text"]) > 140:
-        return None
-    text = unit["masked"].strip()
-    heading_number = re.match(r"^(\[\[L\d+\]\]\.\s+)", text)
-    label = heading_number[0] if heading_number else ""
-    for pattern, translation in SHORT_TRANSLATIONS:
-        match = re.fullmatch(pattern, text[len(label):], re.IGNORECASE)
-        if match:
-            target = label + translation.format(*match.groups())
-            if Counter(SLOT.findall(target)) == Counter(unit["slots"].keys()):
-                return PROVISIONAL_PREFIX + SLOT.sub(lambda m: unit["slots"][m[0]]["source"], target)
-    return None
+def fallback_glossary(glossary):
+    data_dir = Path(__file__).resolve().parents[1] / "data"
+    frozen = {normalize("NFKC", term).casefold() for term in glossary}
+    return {term: target for term, target in read_json(data_dir / "glossary.json").items()
+            if normalize("NFKC", term).casefold() not in frozen} | glossary
 
 
-def render(units, draft, result, baseline, awaiting_translation=False, provisional=None):
-    provisional = provisional or {}
+def rule_draft(units):
+    draft = {}
+    for unit in units:
+        target = fallback.translate(unit)
+        if not draft_issue(target, "规则兜底", unit["slots"].keys()):
+            entry = {"text": target, "rationale": "规则兜底。按术语表和匹配的句式直译，待人工复核。"}
+        else:
+            entry = {"uncertainty": "missing_translation", "term_notes": fallback.notes(unit)}
+        draft[unit["paragraph_id"]] = entry
+    return draft
+
+
+def render(units, draft, result, baseline, awaiting_translation=False, rule_fallback=False):
     cursor = 0
     numeric_total = numeric_kept = 0
     for unit in units:
@@ -305,14 +300,16 @@ def render(units, draft, result, baseline, awaiting_translation=False, provision
             if awaiting_translation:
                 reason = "missing_translation"
             result["uncertainty"].append({"item": pid, "reason": str(reason)})
-            text = provisional.get(pid)
+            text = None
             rationale = None
-            if text is None:
-                translate_id = None
-            else:
+            if rule_fallback:
+                notes = entry["term_notes"] or "未命中术语表。"
+                text = unit["source_text"] + "\n术语注释：" + notes
                 numeric_kept += len(literal_slots)
+            else:
+                translate_id = None
             result["change_log"].append({"paragraph_id": pid, "why": str(reason),
-                                         "what": "生成待复核直译" if text else "暂缓发布译文"})
+                                         "what": "保留原文并标注术语" if text else "暂缓发布译文"})
         target_range = [cursor, cursor + len(text)] if text is not None else None
         cursor += len(text) + 2 if text is not None else 0
         mapping = {"paragraph_id": pid, "translated_id": translate_id,
@@ -322,6 +319,8 @@ def render(units, draft, result, baseline, awaiting_translation=False, provision
                "source_text": unit["source_text"], "target_text": text}
         if awaiting_translation:
             row.update(target_text=text or "", untranslated=True)
+        if rule_fallback and reason:
+            row.update(untranslated=True, term_notes=entry["term_notes"])
         result["paragraphs"].append(row)
         for a in anchors:
             spans = []
@@ -359,17 +358,20 @@ def translation_stats(units, paragraphs, term_report):
     for unit, row in zip(units, paragraphs):
         source = row["source_text"]
         source_chars += len(source)
-        text = row["target_text"] or ""
         if row.get("untranslated"):
-            text = text.removeprefix(PROVISIONAL_PREFIX)
+            continue
+        text = row["target_text"] or ""
         target = comparable(text)
         if not target:
             continue
-        # 即使回填了冻结译名，照抄其余原文的段落也不计为已译。
+        # 照抄占位符以外的原文不计为已译，只有序号和冻结术语的标题可以直接回填。
         source_with_terms = SLOT.sub(
             lambda m: unit["slots"].get(m[0], {}).get("target", m[0]), unit["masked"]
         )
-        if target not in {comparable(source), comparable(source_with_terms)}:
+        has_text_outside_slots = bool(comparable(SLOT.sub("", unit["masked"])))
+        if target != comparable(source) and (
+            not has_text_outside_slots or target != comparable(source_with_terms)
+        ):
             translated_segments += 1
             target_chars += len(text)
     return {
@@ -415,8 +417,11 @@ def bilingual_markdown(result, local_issues):
                         for a in p["source_ranges"])
         lines.extend([f'<a id="para-{pid.replace("+", "-")}"></a>', f"## {pid}", "", refs, "",
                       "**原文**", "", p["source_text"], "",
-                      "**译文**", "", p["target_text"] or
+                      "**待译原文**" if p.get("term_notes") is not None else "**译文**",
+                      "", (p["source_text"] if "term_notes" in p else p["target_text"]) or
                       ("待译" if p.get("untranslated") else reasons.get(pid, "待译")), ""])
+        if "term_notes" in p:
+            lines.extend(["**术语注释**", "", p["term_notes"] or "未命中术语表。", ""])
         if pid in rationale:
             lines.extend(["**译法依据**", "", rationale[pid], ""])
     return "\n".join(lines)
@@ -528,27 +533,37 @@ def run(args):
         draft = {}
         draft_path = staged_path(args, "baseline.json" if args.baseline else "translation.json")
         awaiting_translation = False
-        provisional = {}
+        rule_fallback = False
         if not args.prepare:
             if args.baseline:
                 if draft_path.exists():
                     draft = load_draft(draft_path, plan_hash, units, baseline=True)
             else:
+                fallback_reason = None
                 try:
                     draft = load_draft(draft_path, plan_hash, units, baseline=False)
+                except FileNotFoundError:
+                    fallback_reason = "缺少宿主译稿，使用待人工复核的规则兜底。"
                 except (OSError, ValueError, RecursionError) as exc:
-                    awaiting_translation = True
-                    result["uncertainty"].append({"item": "translation.json", "reason": str(exc)})
-                    if isinstance(exc, FileNotFoundError):
-                        for unit in units:
-                            if text := provisional_translation(unit):
-                                provisional[unit["paragraph_id"]] = text
-                    glossary = dict.fromkeys(glossary or candidate_terms(units), "待翻译")
+                    if (isinstance(exc, DraftBatchMismatch) and scope_path.is_file()
+                            and draft_path == args.input / "translation.json"):
+                        fallback_reason = "案例自带译稿与当前工作范围不匹配，使用待人工复核的规则兜底。"
+                    else:
+                        awaiting_translation = True
+                        result["uncertainty"].append({"item": "translation.json", "reason": str(exc)})
+                        glossary = dict.fromkeys(glossary or candidate_terms(units), "待翻译")
+                        result["glossary"] = glossary
+                        units = source_units(index, case, [], glossary, pdf)
+                if fallback_reason:
+                    rule_fallback = True
+                    glossary = fallback_glossary(glossary)
                     result["glossary"] = glossary
-                    units = source_units(index, case, [], glossary, pdf)
+                    units = source_units(index, case, [], glossary, pdf, fallback_literals=True)
+                    draft = rule_draft(units)
+                    result["uncertainty"].append({"item": "translation.json", "reason": fallback_reason})
         result.update(scope=case.get("scope"), source_url=case.get("source_url"),
                       pdf_sha256=batch["pdf_sha256"])
-        render(units, draft, result, args.baseline, awaiting_translation, provisional)
+        render(units, draft, result, args.baseline, awaiting_translation, rule_fallback)
         result["translation_stats"] = translation_stats(
             units, result["paragraphs"], result["term_report"]
         )
@@ -598,7 +613,7 @@ def run(args):
             pass  # Windows cannot relativize paths on separate volumes.
     write_json(args.out / "result.json", result)
     (args.out / "bilingual.md").write_text(bilingual_markdown(result, local_issues), encoding="utf-8")
-    term_path = args.out / "术语一致性报告.md"
+    term_path = args.out / "terminology-report.md"
     if result["term_report"]:
         term_path.write_text(term_markdown(result["term_report"]), encoding="utf-8")
     else:
@@ -607,8 +622,9 @@ def run(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for key in ("input", "out", "work"):
-        parser.add_argument("--" + key, type=Path, required=True)
+    defaults = {"input": "/input", "out": "/app/output", "work": "/app/work"}
+    for key, default in defaults.items():
+        parser.add_argument("--" + key, type=Path, default=Path(default))
     parser.add_argument("--prepare", action="store_true", help="只准备宿主翻译批次")
     parser.add_argument("--baseline", action="store_true", help="对照组只锁定数字与公式等字串")
     run(parser.parse_args())

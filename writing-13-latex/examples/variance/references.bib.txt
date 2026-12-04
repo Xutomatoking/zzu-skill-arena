@@ -1,0 +1,32 @@
+@article{welford1962,
+  author = {Welford, B. P.},
+  title = {Note on a Method for Calculating Corrected Sums of Squares and Products},
+  journal = {Technometrics},
+  year = {1962},
+  volume = {4},
+  number = {3},
+  pages = {419--420},
+  doi = {10.1080/00401706.1962.10490022}
+}
+
+@article{chan1983,
+  author = {Chan, Tony F. and Golub, Gene H. and LeVeque, Randall J.},
+  title = {Algorithms for Computing the Sample Variance: Analysis and Recommendations},
+  journal = {The American Statistician},
+  year = {1983},
+  volume = {37},
+  number = {3},
+  pages = {242--247},
+  doi = {10.1080/00031305.1983.10483115}
+}
+
+@article{higham1993,
+  author = {Higham, Nicholas J.},
+  title = {The Accuracy of Floating Point Summation},
+  journal = {SIAM Journal on Scientific Computing},
+  year = {1993},
+  volume = {14},
+  number = {4},
+  pages = {783--799},
+  doi = {10.1137/0914050}
+}

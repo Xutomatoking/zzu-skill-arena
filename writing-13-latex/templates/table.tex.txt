@@ -1,0 +1,12 @@
+\begin{table}[htbp]
+\centering
+\caption{@@CAPTION@@}
+\label{@@LABEL@@}
+\begin{tabular}{@@COLUMNS@@}
+\toprule
+@@HEADER@@
+\midrule
+@@ROWS@@
+\bottomrule
+\end{tabular}
+\end{table}

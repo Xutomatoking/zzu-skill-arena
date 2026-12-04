@@ -39,7 +39,13 @@ def check(result, index, blocks_dir, target):
                         {"text": a["quote"],
                          **{k: block.get(k) for k in ("source", "order", "bbox", "kind_guess")}})
         text = row["target_text"]
-        if row.get("untranslated") is True:
+        untranslated = row.get("untranslated") is True
+        if untranslated and "term_notes" in row:
+            notes = row["term_notes"]
+            expected = row["source_text"] + ("\n术语注释：" + notes if isinstance(notes, str) and notes else "")
+            if text != expected or not isinstance(notes, str) or pid not in missing:
+                failures.append(f"{pid}: 兜底原文、术语注释或未译原因错误")
+        elif untranslated:
             if text != "" or pid not in missing:
                 failures.append(f"{pid}: 未译段的译文或原因错误")
             text = None
@@ -52,7 +58,8 @@ def check(result, index, blocks_dir, target):
                 or target[offset:end] != text):
             failures.append(f"{pid}: 译段标识或字符区间错误")
         translated.append(text)
-        translated_ids.append(pid)
+        if not untranslated:
+            translated_ids.append(pid)
         offset = end + 2
 
     alignment_keys = ("paragraph_id", "translated_id", "source_ranges", "target_char_range")

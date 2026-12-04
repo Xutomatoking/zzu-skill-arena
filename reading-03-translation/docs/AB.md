@@ -11,12 +11,12 @@
 
 术语以原文出现次数为分母，逐段计数并按该段的预期出现次数封顶。段落以选译单元为分母，统计通过校验且有译文和译法依据的单元。保护字串按出现次数计数，含数字、单位、公式和编号。耗时取 `result.json` 的 `run.seconds`，覆盖最终脚本运行，不含宿主撰写译稿与单独引文审计。分组端到端耗时未测。以上为单个案例的本地对照。
 
-从项目根目录执行下列 PowerShell 命令。复用 `work/cases/ruby` 中的 PDF、词表和两份译稿，使用首轮的 PyMuPDF 区块编号。每次运行的实际耗时会波动。
+从项目根目录执行下列 PowerShell 命令。复用 `work/cases/ruby-ab` 中的 PDF、词表和两份译稿，使用首轮的 PyMuPDF 区块编号。每次运行的实际耗时会波动。
 
 ```powershell
 $ab = Join-Path $env:TEMP ('reading03-ab-' + [guid]::NewGuid().ToString('N'))
-python -B skill/src/reproduce.py --input work/cases/ruby --out "$ab/locked-out" --work "$ab/locked-run"
-python -B skill/src/reproduce.py --input work/cases/ruby --out "$ab/baseline-out" --work "$ab/baseline-run" --baseline
+python -B skill/src/reproduce.py --input work/cases/ruby-ab --out "$ab/locked-out" --work "$ab/locked-run"
+python -B skill/src/reproduce.py --input work/cases/ruby-ab --out "$ab/baseline-out" --work "$ab/baseline-run" --baseline
 foreach ($group in 'locked', 'baseline') {
     $result = Get-Content -Raw -Encoding UTF8 "$ab/$group-out/result.json" | ConvertFrom-Json
     [pscustomobject]@{ Group = $group; Status = $result.status; Metrics = $result.metrics; Seconds = $result.run.seconds } | ConvertTo-Json -Depth 4

@@ -1,13 +1,18 @@
 # 真实案例复现
 
-样例为 *Towards a quantum ruby lattice antiferromagnet*（arXiv:2612.02449），翻译范围是补充材料第 2、3 节及补充图 1 图注。版面核对使用 PDF 物理第 10 页，共两节标题、两段正文、一条图注。图例和曲线本身处于范围外。
-
-论文来源 [arXiv](https://arxiv.org/abs/2612.02449)。将版本哈希为 `1abe08918b1078bbae52a4b8122309720f24d9aaba77bcb686314faf27e4f238` 的 PDF 与 `ruby/` 下的 JSON 和任务文件一同放入本地案例目录，命名为 `paper.pdf`。本地复跑使用 `work/cases/ruby` 内的两份宿主译稿。从技能包独立运行时，按 SKILL.md 重新生成译稿。运行环境使用 Python 3.10+、PyMuPDF。解析器优先选择可用的 Poppler，样例以 PyMuPDF 的区块 ID 验证，后端变化需复核分段。
+样例为 *Towards a quantum ruby lattice antiferromagnet*（arXiv:2612.02449）。`work/cases/ruby` 的规则兜底案例包含补充材料第 1–3 节及相关图表，共 14 个文本单元。使用空工作目录运行以下命令，生成 `translation.txt`、`bilingual.md` 和包含 `双语段落` 的 `result.json`。
 
 ```bash
-python -B skill/src/reproduce.py --input work/cases/ruby --out work/out-ruby --work work/run-ruby
+python -B skill/src/reproduce.py --input work/cases/ruby --out work/out-ruby-rules --work work/run-ruby-rules
+python -B skill/scripts/selfcheck.py --result work/out-ruby-rules/result.json --work work/run-ruby-rules
+```
+
+`work/cases/ruby-ab` 保留补充材料第 2、3 节及补充图 1 图注的 5 个文本单元和两份宿主译稿。从技能包独立运行这个小样例时，将 SHA-256 为 `1abe08918b1078bbae52a4b8122309720f24d9aaba77bcb686314faf27e4f238` 的 PDF 与本目录 `ruby/` 下的 JSON 和任务文件一同放入案例目录，命名为 `paper.pdf`，按 SKILL.md 生成宿主译稿。运行环境使用 Python 3.10+、PyMuPDF。解析器优先选择可用的 Poppler，样例以 PyMuPDF 的区块 ID 验证，后端变化需复核分段。[论文来源](https://arxiv.org/abs/2612.02449)
+
+```bash
+python -B skill/src/reproduce.py --input work/cases/ruby-ab --out work/out-ruby --work work/run-ruby
 python -B skill/scripts/selfcheck.py --result work/out-ruby/result.json --work work/run-ruby
-python -B skill/src/reproduce.py --input work/cases/ruby --out work/out-baseline --work work/run-baseline --baseline
+python -B skill/src/reproduce.py --input work/cases/ruby-ab --out work/out-baseline --work work/run-baseline --baseline
 python -B skill/scripts/selfcheck.py --result work/out-baseline/result.json --work work/run-baseline
 ```
 

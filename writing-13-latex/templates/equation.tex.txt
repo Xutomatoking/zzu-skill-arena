@@ -1,0 +1,4 @@
+\begin{equation}
+\label{@@LABEL@@}
+@@EQUATION@@
+\end{equation}

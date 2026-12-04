@@ -1,0 +1,7 @@
+@@SEARCHPATH@@\documentclass{@@CLASS@@}
+\input{preamble}
+\begin{document}
+\input{frontmatter}
+@@CONTENT@@
+\input{references}
+\end{document}

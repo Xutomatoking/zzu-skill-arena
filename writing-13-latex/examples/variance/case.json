@@ -1,0 +1,85 @@
+{
+  "case_id": "variance-floating-point",
+  "output_contract": {
+    "properties": {
+      "main_tex": {"type": "string"},
+      "source_files": {"type": "array"},
+      "compile_status": {"type": "string"},
+      "compile_logs": {"type": "array"},
+      "sources": {"type": "array"}
+    },
+    "required": ["answers"]
+  },
+  "material": {
+    "title": "Floating-Point Cancellation in a Sample Variance",
+    "methods": [
+      {
+        "text": "We used five observations formed by adding the integers 1 through 5 to a common offset of 1,000,000,000. Python binary64 computations compared the uncentered difference of sums with a two-pass estimate using squared deviations from the sample mean. The latter is defined in Equation",
+        "ref": ["eq:main"]
+      },
+      {
+        "text": "Welford describes an updating method for corrected sums of squares.",
+        "cite": ["welford1962"]
+      },
+      {
+        "text": "Chan, Golub, and LeVeque analyze numerical algorithms for sample variance.",
+        "cite": ["chan1983"]
+      },
+      {
+        "text": "Higham analyzes rounding error in several floating-point summation methods.",
+        "cite": ["higham1993"]
+      }
+    ],
+    "equation": "s^2 = \\frac{1}{n-1}\\sum_{i=1}^{n}(x_i-\\bar{x})^2",
+    "results": [
+      {
+        "text": "The uncentered expression returned 0.0, whereas the two-pass calculation returned 2.5 and exact rational arithmetic returned 5/2. On these observations the uncentered expression lost the variance through cancellation. The estimates are listed in Table",
+        "ref": ["tab:results"]
+      },
+      "The two-pass estimate agrees with the exact rational reference on this dataset. Expressed as absolute error relative to the reference, the uncentered estimate is off by 2.5, while the two-pass estimate has zero observed error."
+    ],
+    "table": {
+      "caption": "Sample variance estimates for the five shifted observations.",
+      "columns": ["Calculation", "Sample variance"],
+      "rows": [
+        ["Uncentered difference (binary64)", "0.0"],
+        ["Two-pass centered (binary64)", "2.5"],
+        ["Centered (exact rational)", "5/2"]
+      ]
+    },
+    "bibliography": "references.bib.txt",
+    "abstract": [
+      "This example examines how a large common offset affects a floating-point estimate of sample variance. It compares an uncentered difference of sums and a two-pass, mean-centered calculation using five shifted integer observations.",
+      "In binary64 arithmetic, the uncentered calculation returned 0.0 and the centered calculation returned 2.5. The exact rational reference was 5/2, so the centered result recovered the sample variance for these observations."
+    ],
+    "introduction": [
+      "Adding the same constant to every observation leaves the sample variance unchanged in exact arithmetic. In floating-point arithmetic, an implementation based on differences of large sums can lose the small difference that represents the spread of the sample.",
+      "The five observations in this example differ by only a few units despite their billion-unit offset. Applying both formulas to the same observations isolates the effect of the calculation, and exact rational arithmetic supplies a reference for the comparison."
+    ],
+    "discussion": [
+      "The uncentered numerator subtracts the sum of squared observations and the sample size times the squared mean. Both terms are about five times ten to the eighteenth power, but their exact difference is only 10. Rounding makes the two computed terms equal in this example.",
+      "The centered calculation subtracts the mean before squaring. The deviations are -2, -1, 0, 1, and 2, which yield a sum of squares of 10. The experiment uses one fixed sample, so the observed agreement does not quantify the error of the two-pass method on other inputs."
+    ],
+    "conclusion": [
+      "For the five shifted integers, the two-pass binary64 result matches the exact sample variance. The uncentered expression returns zero because cancellation removes the information about the spread of the observations.",
+      "This example illustrates why the computational form matters even when two expressions are algebraically equivalent. Centering before squaring preserved the small differences in this sample."
+    ]
+  },
+  "answers": [
+    {
+      "question": "本例使用了哪五个观测值，两遍法如何计算样本方差？",
+      "answer": "观测值是 1,000,000,001 至 1,000,000,005。第一遍求得样本均值 1,000,000,003，第二遍将各观测值与均值之差平方后求和，得到 10，再除以自由度 n−1 = 4。",
+      "evidence": [{"file": "case.json", "line": 17}, {"file": "case.json", "line": 33}, {"file": "measure.py", "line": 9}]
+    },
+    {
+      "question": "未中心化法、两遍中心化法和精确有理数运算分别得到什么结果？",
+      "answer": "按表中顺序，未中心化的 binary64 算法得到 0.0，两遍中心化的 binary64 算法得到 2.5，精确有理数运算得到 5/2。",
+      "evidence": [{"file": "case.json", "line": 45}, {"file": "case.json", "line": 46}, {"file": "case.json", "line": 47}]
+    },
+    {
+      "question": "为什么未中心化法得到零，两遍法为何能保留本例的方差？",
+      "answer": "未中心化法用平方和减去 n 倍的均值平方。两项规模约为 5×10¹⁸，精确差只有 10，binary64 舍入后两项相减得到零。两遍法先减均值，得到 −2、−1、0、1、2，再平方求和，保留了这组观测的差异。",
+      "evidence": [{"file": "measure.py", "line": 9}, {"file": "measure.py", "line": 20}, {"file": "case.json", "line": 36}]
+    }
+  ]
+}
