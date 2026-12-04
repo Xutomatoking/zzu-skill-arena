@@ -35,7 +35,7 @@ python skill/src/reproduce.py --input /input --out /app/output --work /app/work 
 
 规则：
 - 术语全篇一致；`masked` 里的每个 `[[T…]]`、`[[L…]]` 原样保留、次数不变；
-- **最多处理 60 个单元**。超过 60 的部分照抄 `source_text` 到 `target`，并设 `"untranslated": true`、`rationale` 写“超出单轮预算”；
+- **最多处理 20 个单元**（优先摘要、引言末段、结果、结论）。其余全部照抄 `source_text` 到 `target`，设 `"untranslated": true`、`rationale` 写“超出单轮预算”；
 - 译不出的句子同样保留原文并标 `untranslated: true`，不要留空；
 - 时间预算紧张时优先译摘要、引言、结果、结论。
 
@@ -50,3 +50,4 @@ python skill/src/reproduce.py --input /input --out /app/output --work /app/work
 ## 4. 失败处理（不要重试）
 
 若 `status` 不是 `success`，**只读** `/app/output/result.json` 的 `uncertainty`，把原因写进交付说明即可；**不要反复重跑命令、不要第二次改稿**——重复执行会让评测超时。
+
