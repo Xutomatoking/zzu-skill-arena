@@ -1,0 +1,45 @@
+{
+  "format": "corpus-manifest/1",
+  "sources": [
+    {
+      "source_id": "P1",
+      "doi": "10.1039/d6ra07431f",
+      "title": "Cost effective synthesis of LiFePO4 cathodes using iron metal precursor",
+      "authors": [
+        "Md Faiyaz Jamil",
+        "Lakshmi Surag Singavarapu",
+        "Ayush Morchhale",
+        "Zhenghuan Tang",
+        "Mengyuan Chen",
+        "Xiaosong Huang",
+        "Lei Wang",
+        "Gongshin Qi",
+        "Jung-Hyun Kim"
+      ],
+      "year": 2026,
+      "license": "CC BY (open access, Europe PMC PMC13760559)",
+      "sha256": "f717842a07a4eee8ac408c6c0d61ff1033dbcb25cc8afdab1ecd3a7728340e01",
+      "file": "primary-publisher.xml"
+    },
+    {
+      "source_id": "P2",
+      "doi": "10.1039/d6ra08907k",
+      "title": "Ionic-liquid-derived fluorine-containing carbon surface engineering of LiFePO4 for enhanced electrochemical performance",
+      "authors": [
+        "Hiba EL Fallah",
+        "Amina Amarray",
+        "Achraf Sadid",
+        "Ikram Bouaakil",
+        "Christian B. Fischer",
+        "Maria Brzhezinskaya",
+        "Jones Alami",
+        "Mohamed Aqil",
+        "Mouad Dahbi"
+      ],
+      "year": 2026,
+      "license": "CC BY (open access, Europe PMC PMC13750282)",
+      "sha256": "37c96c340056d628965510c3d8d9efbbffb2b4bc55bbbb9624ef13d22fd233da",
+      "file": "secondary-publisher.xml"
+    }
+  ]
+}

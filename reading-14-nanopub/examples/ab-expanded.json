@@ -1,0 +1,121 @@
+{
+  "first": [
+    {
+      "id": "F1",
+      "source_id": "P1",
+      "paragraph_id": "S1P14",
+      "sentence": "The formation of FePO4·2H2O in this system is strongly governed by the oxidation state of Fe ions during the reaction process.",
+      "baseline_predicate": "is strongly governed by",
+      "baseline_claim_count": 1,
+      "full": [
+        {"subject": "formation of FePO4·2H2O in this system", "source_verb": "is strongly governed by", "object": "oxidation state of Fe ions during the reaction", "claim_count": 1}
+      ]
+    },
+    {
+      "id": "F2",
+      "source_id": "P1",
+      "paragraph_id": "S1P14",
+      "sentence": "Metallic iron first dissolves in the acidic medium and forms ferrous ions (Fe2+).",
+      "baseline_predicate": "dissolves in",
+      "baseline_claim_count": 2,
+      "full": [
+        {"subject": "metallic iron", "source_verb": "dissolves in", "object": "acidic medium", "anchor": "Metallic iron first dissolves in the acidic medium", "claim_count": 1},
+        {"subject": "metallic iron", "source_verb": "forms", "object": "ferrous ions (Fe2+)", "conditions": [{"text": "in the acidic medium"}], "claim_count": 1}
+      ]
+    },
+    {
+      "id": "F3",
+      "source_id": "P1",
+      "paragraph_id": "S1P16",
+      "sentence": "To overcome these limitations, H2O2 was introduced as a chemical oxidizing agent to promote the oxidation of Fe2+ to Fe3+.",
+      "baseline_predicate": "was introduced as",
+      "baseline_claim_count": 1,
+      "full": [
+        {"subject": "H2O2", "source_verb": "was introduced as", "object": "chemical oxidizing agent intended to promote oxidation of Fe2+ to Fe3+", "claim_count": 1}
+      ]
+    },
+    {
+      "id": "F4",
+      "source_id": "P2",
+      "paragraph_id": "S2P19",
+      "sentence": "The FP precursor was synthesized via a scalable co-precipitation process in a continuous stirred tank reactor (CSTR), yielding amorphous FP.",
+      "baseline_predicate": "was synthesized via",
+      "baseline_claim_count": 2,
+      "full": [
+        {"subject": "FP precursor", "source_verb": "was synthesized via", "object": "scalable co-precipitation in a continuous stirred tank reactor", "anchor": "The FP precursor was synthesized via a scalable co-precipitation process in a continuous stirred tank reactor (CSTR)", "claim_count": 1},
+        {"subject": "co-precipitation in a continuous stirred tank reactor", "source_verb": "yielding", "object": "amorphous FP", "claim_count": 1}
+      ]
+    },
+    {
+      "id": "F5",
+      "source_id": "P2",
+      "paragraph_id": "S2P19",
+      "sentence": "Following calcination, the FP–C was subsequently converted to LFP.",
+      "baseline_predicate": "was subsequently converted to",
+      "baseline_claim_count": 1,
+      "full": [
+        {"subject": "FP–C", "source_verb": "was subsequently converted to", "object": "LFP", "conditions": [{"text": "Following calcination"}], "claim_count": 1}
+      ]
+    }
+  ],
+  "ruby": [
+    {
+      "id": "R1",
+      "source_id": "P1",
+      "paragraph_id": "P1P43",
+      "sentence": "CsBaTi3F12 crystallizes in the monoclinic space group P21/c [33], a lower symmetry than the C2/c structure of its Cr and Fe analogues [25, 26].",
+      "baseline_predicate": "crystallizes in",
+      "baseline_claim_count": 2,
+      "full": [
+        {"subject": "CsBaTi3F12", "source_verb": "crystallizes in", "object": "monoclinic space group P21/c", "anchor": "CsBaTi3F12 crystallizes in the monoclinic space group P21/c [33]", "claim_count": 1},
+        {"subject": "P21/c structure of CsBaTi3F12", "source_verb": "lower symmetry than", "object": "C2/c structure of the Cr and Fe analogues", "claim_count": 1}
+      ]
+    },
+    {
+      "id": "R2",
+      "source_id": "P1",
+      "paragraph_id": "P1P47",
+      "sentence": "Neither χ(T) nor its field dependence shows any sign of magnetic order down to 2 K.",
+      "baseline_predicate": "shows",
+      "baseline_claim_count": 2,
+      "full": [
+        {"subject": "magnetic susceptibility χ(T)", "source_verb": "shows any sign of", "object": "magnetic order", "polarity": "negative", "conditions": [{"text": "down to 2 K"}], "claim_count": 1},
+        {"subject": "field dependence of magnetic susceptibility χ(T)", "source_verb": "shows any sign of", "object": "magnetic order", "polarity": "negative", "conditions": [{"text": "down to 2 K"}], "claim_count": 1}
+      ]
+    },
+    {
+      "id": "R3",
+      "source_id": "P1",
+      "paragraph_id": "P1P48",
+      "sentence": "High-field magnetization measurements up to 62 T were performed at 1.3 and 4.2 K using an induction method with a multilayer pulsed magnet at the International Mega-Gauss Science Laboratory of the Institute for Solid State Physics, the University of Tokyo.",
+      "baseline_predicate": "were performed",
+      "baseline_claim_count": 1,
+      "full": [
+        {"subject": "high-field magnetization measurements", "source_verb": "were performed", "object": "induction method with a multilayer pulsed magnet", "conditions": [{"text": "up to 62 T"}, {"text": "at 1.3 and 4.2 K"}, {"text": "International Mega-Gauss Science Laboratory, the University of Tokyo"}], "claim_count": 1}
+      ]
+    },
+    {
+      "id": "R4",
+      "source_id": "P1",
+      "paragraph_id": "P1P88",
+      "sentence": "The square diagonals are weakly ferromagnetic with |J| ≤0.61 K, and interlayer couplings are below 0.15 K.",
+      "baseline_predicate": "are",
+      "baseline_claim_count": 2,
+      "full": [
+        {"subject": "square-diagonal couplings", "source_verb": "are weakly ferromagnetic", "object": "weak ferromagnetic exchange", "measurement": {"value": 0.61, "unit": "K", "comparator": "lte"}, "conditions": [{"text": "bound on |J|"}], "anchor": "The square diagonals are weakly ferromagnetic with |J| ≤0.61 K", "claim_count": 1},
+        {"subject": "interlayer couplings", "source_verb": "are below", "object": "exchange coupling strength", "measurement": {"value": 0.15, "unit": "K", "comparator": "lt"}, "anchor": "interlayer couplings are below 0.15 K.", "claim_count": 1}
+      ]
+    },
+    {
+      "id": "R5",
+      "source_id": "P1",
+      "paragraph_id": "P1P123",
+      "sentence": "The theory predicts saturation at ∼90 T.",
+      "baseline_predicate": "predicts",
+      "baseline_claim_count": 1,
+      "full": [
+        {"subject": "theory", "source_verb": "predicts", "object": "magnetization saturation field", "modality": "hypothetical", "measurement": {"value": 90, "unit": "T", "comparator": "approx"}, "claim_count": 1}
+      ]
+    }
+  ]
+}

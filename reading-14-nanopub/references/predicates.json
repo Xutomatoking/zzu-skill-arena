@@ -1,0 +1,241 @@
+{
+  "ontology": "RO (Relation Ontology) + BFO subset",
+  "ontology_release": "releases/2026-09-04",
+  "source": "https://raw.githubusercontent.com/oborel/obo-relations/091f4761ec84657cc336d623e02006d6c351722c/ro.obo",
+  "generated_at": "2026-12-03",
+  "note": "Curated release subset with project-controlled local relations. Only local:relates_to is the unmapped fallback.",
+  "predicates": [
+    {
+      "id": "RO:0002211",
+      "label": "regulates",
+      "iri": "http://purl.obolibrary.org/obo/RO_0002211",
+      "definition": "p regulates q iff p is causally upstream of q, the execution of p is not constant and varies according to specific conditions, and p influences the rate or magnitude of execution of q due to an effect either on some enabler of q or some enabler of a part of q."
+    },
+    {
+      "id": "RO:0002212",
+      "label": "negatively regulates",
+      "iri": "http://purl.obolibrary.org/obo/RO_0002212",
+      "definition": "p negatively regulates q iff p regulates q, and p decreases the rate or magnitude of execution of q."
+    },
+    {
+      "id": "RO:0002213",
+      "label": "positively regulates",
+      "iri": "http://purl.obolibrary.org/obo/RO_0002213",
+      "definition": "p positively regulates q iff p regulates q, and p increases the rate or magnitude of execution of q.",
+      "source_verbs": ["increases", "increased"]
+    },
+    {
+      "id": "RO:0002304",
+      "label": "causally upstream of, positive effect",
+      "iri": "http://purl.obolibrary.org/obo/RO_0002304",
+      "definition": "p is causally upstream of, positive effect q iff p is casually upstream of q, and the execution of p is required for the execution of q."
+    },
+    {
+      "id": "RO:0002305",
+      "label": "causally upstream of, negative effect",
+      "iri": "http://purl.obolibrary.org/obo/RO_0002305",
+      "definition": "p is causally upstream of, negative effect q iff p is casually upstream of q, and the execution of p decreases the execution of q."
+    },
+    {
+      "id": "RO:0002411",
+      "label": "causally upstream of",
+      "iri": "http://purl.obolibrary.org/obo/RO_0002411",
+      "definition": "p is causally upstream of q iff p is causally related to q, the end of p precedes the end of q, and p is not an occurrent part of q.",
+      "source_verbs": ["leads to", "lead to", "leading to", "results in", "result in", "resulting in"]
+    },
+    {
+      "id": "RO:0002418",
+      "label": "causally upstream of or within",
+      "iri": "http://purl.obolibrary.org/obo/RO_0002418",
+      "definition": "p is 'causally upstream or within' q iff p is causally related to q, and the end of p precedes, or is coincident with, the end of q."
+    },
+    {
+      "id": "RO:0004046",
+      "label": "causally upstream of or within, negative effect",
+      "iri": "http://purl.obolibrary.org/obo/RO_0004046",
+      "definition_origin": "curated_summary",
+      "definition": "sub-property of 'causally upstream of or within' with negative effect; see https://wiki.geneontology.org/Causally_upstream_of_or_within,_negative_effect"
+    },
+    {
+      "id": "RO:0004047",
+      "label": "causally upstream of or within, positive effect",
+      "iri": "http://purl.obolibrary.org/obo/RO_0004047",
+      "definition_origin": "curated_summary",
+      "definition": "sub-property of 'causally upstream of or within' with positive effect; see https://wiki.geneontology.org/Causally_upstream_of_or_within,_positive_effect"
+    },
+    {
+      "id": "RO:0000057",
+      "label": "has participant",
+      "iri": "http://purl.obolibrary.org/obo/RO_0000057",
+      "definition": "a relation between a process and a continuant, in which the continuant is somehow involved in the process"
+    },
+    {
+      "id": "BFO:0000050",
+      "label": "part of",
+      "iri": "http://purl.obolibrary.org/obo/BFO_0000050",
+      "definition": "a core relation that holds between a part and its whole"
+    },
+    {
+      "id": "local:requires",
+      "label": "requires",
+      "definition": "The subject needs the object as a prerequisite or input.",
+      "source_verbs": ["require", "requires", "required", "relies on", "relies primarily on"]
+    },
+    {
+      "id": "local:forms",
+      "label": "forms",
+      "definition": "The subject forms or produces the object.",
+      "source_verbs": ["form", "forms", "forming", "to form", "formed", "leading to the formation of", "produces", "produced", "yielding", "yields"]
+    },
+    {
+      "id": "local:promotes",
+      "label": "promotes",
+      "definition": "The subject facilitates the occurrence or formation of the object.",
+      "source_verbs": ["promote", "promotes", "promoting", "to promote", "promoting the formation of", "facilitates"]
+    },
+    {
+      "id": "local:inhibits",
+      "label": "inhibits",
+      "definition": "The subject restrains the occurrence or extent of the object.",
+      "source_verbs": ["inhibit", "inhibits", "inhibited", "inhibiting", "limit", "limits", "suppresses"]
+    },
+    {
+      "id": "local:measures",
+      "label": "measures",
+      "definition": "The subject performs a measurement of the object.",
+      "source_verbs": ["measure", "measures", "measured", "measuring"]
+    },
+    {
+      "id": "local:composed_of",
+      "label": "composed of",
+      "definition": "The subject consists of the object as a constituent.",
+      "source_verbs": ["is composed of", "are composed of", "composed of", "consists of", "consist of", "consisted of", "consisting of", "contains", "contain"]
+    },
+    {
+      "id": "local:synthesized_by",
+      "label": "synthesized by",
+      "definition": "The subject is synthesized using the stated process, materials or recipe.",
+      "source_verbs": ["synthesized by", "was synthesized by", "were synthesized by", "synthesized using", "was synthesized using", "were synthesized using", "synthesized via", "synthesized through", "synthesized", "prepared by", "prepared through", "prepared using", "prepared via", "prepared"]
+    },
+    {
+      "id": "local:has_property",
+      "label": "has property",
+      "definition": "The object describes an observed or reported property of the subject.",
+      "source_verbs": ["exhibits", "exhibited", "has crystallite sizes", "with a capacity of over", "is", "are", "was", "were", "has", "have", "shows", "show", "showed", "acts as", "characterized by"]
+    },
+    {
+      "id": "local:additive_for",
+      "label": "additive for",
+      "definition": "The subject is used as an additive in producing the object sample.",
+      "source_verbs": ["additive for"]
+    },
+    {
+      "id": "local:converts_to",
+      "label": "converts to",
+      "definition": "The subject undergoes conversion into the object.",
+      "source_verbs": ["converted to", "converts to"]
+    },
+    {
+      "id": "local:reduces",
+      "label": "reduces",
+      "definition": "The subject decreases the magnitude of the object.",
+      "source_verbs": ["reduce", "reduces", "reducing", "reduced", "decreases", "decreased"]
+    },
+    {
+      "id": "local:governed_by",
+      "label": "governed by",
+      "definition": "The stated factor controls the subject process or outcome.",
+      "source_verbs": ["governed by", "strongly governed by"]
+    },
+    {
+      "id": "local:dissolves_in",
+      "label": "dissolves in",
+      "definition": "The subject dissolves in the specified medium.",
+      "source_verbs": ["dissolves in"]
+    },
+    {
+      "id": "local:oxidizes",
+      "label": "oxidizes",
+      "definition": "The subject mediates the oxidation process named by the object.",
+      "source_verbs": ["oxidizes"]
+    },
+    {
+      "id": "local:leaves_unreacted",
+      "label": "leaves unreacted",
+      "definition": "The subject process leaves some of the named reactant unconsumed.",
+      "source_verbs": ["persistence of"]
+    },
+    {
+      "id": "local:degrades",
+      "label": "degrades",
+      "definition": "The subject worsens the stated quality or performance.",
+      "source_verbs": ["deteriorates", "can ultimately deteriorate"]
+    },
+    {
+      "id": "local:located_at",
+      "label": "located at",
+      "definition": "The subject is present at the specified location.",
+      "source_verbs": ["sedimented at"]
+    },
+    {
+      "id": "local:synthesis_uses",
+      "label": "synthesis uses",
+      "definition": "The synthesis of the subject uses the object as a reagent. A negated claim records reagent omission.",
+      "source_verbs": ["synthesized without"]
+    },
+    {
+      "id": "local:reacts_with",
+      "label": "reacts with",
+      "definition": "The subject reacts chemically with the object.",
+      "source_verbs": ["reacts with", "react with"]
+    },
+    {
+      "id": "local:used_as",
+      "label": "used as",
+      "definition": "The subject is introduced or used in the specified functional role.",
+      "source_verbs": ["introduced as"]
+    },
+    {
+      "id": "local:followed_by",
+      "label": "followed by",
+      "definition": "The object process occurs after the subject process.",
+      "source_verbs": ["followed by"]
+    },
+    {
+      "id": "local:enables",
+      "label": "enables",
+      "definition": "The subject makes the stated process possible.",
+      "source_verbs": ["enables", "enable"]
+    },
+    {
+      "id": "local:affects",
+      "label": "affects",
+      "definition": "The subject has a reported influence on the object without specifying direction.",
+      "source_verbs": ["influences"]
+    },
+    {
+      "id": "local:sufficient_for",
+      "label": "sufficient for",
+      "definition": "The subject is sufficient for the named process or outcome under the stated conditions.",
+      "source_verbs": ["insufficient to fully convert"]
+    },
+    {
+      "id": "local:processed_by",
+      "label": "processed by",
+      "definition": "The material was subjected to the named processing operation."
+    },
+    {
+      "id": "local:relates_to",
+      "label": "relates to",
+      "iri": null,
+      "definition": "Fallback when no controlled relation fits. Requires predicate.unmapped = true and predicate.source_verb.",
+      "fallback": true
+    }
+  ],
+  "release_url": "https://github.com/oborel/obo-relations/releases/tag/v2026-09-04",
+  "snapshot": {
+    "path": "web/raw-githubusercontent-com-80lxod3g.md",
+    "format": "archived Markdown rendering of the upstream release, not the original OBO bytes",
+    "sha256": "5ed35fe047205ff953b7f95a4f80a226c0185c395e10aad3d74b6629c8d2ae17"
+  }
+}

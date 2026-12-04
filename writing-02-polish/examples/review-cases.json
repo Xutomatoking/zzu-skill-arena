@@ -1,0 +1,176 @@
+{
+  "cases": [
+    {
+      "id": "wcag-contrast",
+      "format": "md",
+      "title": "Applying minimum contrast thresholds to interface text",
+      "reference": "W3C, WCAG 2.2, Understanding Success Criterion 1.4.3. https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+      "terms": [
+        "WCAG 2.2",
+        "contrast ratio",
+        "relative luminance"
+      ],
+      "paragraphs": [
+        "In order to document the visual review of interface text, this note describes how the minimum contrast criterion in WCAG 2.2 applies to ordinary labels, large headings, and text rendered as an image [1]. The contrast ratio records the difference in relative luminance between the foreground and its background, which allows a reviewer to compare designs even when their hues differ. The scope is confined to the contrast criterion and does not establish the accessibility of the interface as a whole.",
+        "The criterion specifies a contrast ratio of at least 4.5:1 for ordinary text and at least 3:1 for large-scale text [1]. The review form records the exact threshold alongside the informations about the text size and foreground color so that a later reviewer can reconstruct the comparison from the same inputs. A measured ratio just below the applicable threshold remains below that threshold even when a rounded display value appears identical to it.",
+        "In addition, also, the review form records where the text appears because the applicable exception depends on its function within the display [1]. Text that forms part of a logo is exempt under this criterion, whereas the label of an active control normally requires assessment as part of the visible interface. The chosen example in the form pairs a navigation label with its background and leaves the treatment of brand artwork to a separate note.",
+        "For large-scale text, the supporting explanation uses 18 point or 14 point bold as a guide and cautions that the details of the typeface matter [1]. A reviewer may need to inspect the rendered weight if the font declaration and the displayed text diverge in the browser used for the assessment. The recorded measurements apply to the inspected states of the interface, and an assessment of alternative themes requires a separate record of the colors in those themes."
+      ],
+      "edits": [
+        [
+          "In order to document",
+          "To document",
+          "冗余",
+          "缩短目的短语，保留记录视觉复核的目的。"
+        ],
+        [
+          "the informations about",
+          "the information about",
+          "语法",
+          "将不可数名词 information 改为单数形式。"
+        ],
+        [
+          "In addition, also, the",
+          "In addition, the",
+          "衔接",
+          "保留递进连接语，删除重复标记。"
+        ]
+      ]
+    },
+    {
+      "id": "sha-digest",
+      "format": "tex",
+      "title": "Interpreting digest comparisons in fixed-file archives",
+      "reference": "NIST, FIPS 180-4, Secure Hash Standard (2015), Sections 3, 5 and 6. https://doi.org/10.6028/NIST.FIPS.180-4",
+      "terms": [
+        "SHA-256",
+        "SHA-224",
+        "FIPS 180-4",
+        "message digest"
+      ],
+      "paragraphs": [
+        "This note discusses about the interpretation of a digest comparison for a file that has already been placed in an archive. FIPS 180-4 specifies SHA-256 as a hash algorithm whose output contains 256 bits, together with the procedures for padding a message and processing its blocks \\cite{fips180}. The comparison described here uses the same algorithm for the stored record and the later reading, and it concerns the sequence of bytes supplied to that algorithm.",
+        "For archival use, the message and its reference digest may be retained separately, with the relationship between them documented in a record that identifies the file and the algorithm. If a later computation returns a different digest, the archive should inspect the source of the discrepancy before it reports an alteration. A later reading can differ because the chosen copy is wrong or the algorithm setting differs from the setting used to produce the reference record.",
+        "The archive records in the ledger the algorithm identifier for the file alongside the stored digest so that a reviewer can repeat the comparison from the documented settings. A hexadecimal rendering represents the 256-bit digest with 64 characters, so the character count describes the representation whereas the bit count describes the digest. A reviewer who copies a digest from the ledger can preserve its leading zeros by treating the displayed characters as a string.",
+        "In the comparison template, the phrase file hash value denotes the message digest calculated for the original byte stream, and the worked example uses that same definition throughout. FIPS 180-4 also specifies SHA-224, which has a different digest length even though its processing shares features with SHA-256 \\cite{fips180}. Agreement with a reference digest can support a consistency check, and the reliability of that check depends on whether the reference value comes from a trusted record that was retained independently of the copy under review."
+      ],
+      "edits": [
+        [
+          "discusses about the interpretation",
+          "discusses the interpretation",
+          "搭配",
+          "discusses 直接接宾语，删除多余介词。"
+        ],
+        [
+          "records in the ledger the algorithm identifier for the file alongside the stored digest",
+          "records the algorithm identifier for the file alongside the stored digest in the ledger",
+          "语序",
+          "将直接宾语放到 records 后，将账册位置短语移至句尾，记录对象和位置不变。"
+        ],
+        [
+          "file hash value",
+          "file digest",
+          "术语统一",
+          "统一到全文使用的 digest 术语，保留用于指称原始字节流摘要的定义。"
+        ]
+      ]
+    },
+    {
+      "id": "json-interchange",
+      "format": "docx",
+      "title": "Recording JSON interchange checks",
+      "reference": "[1] T. Bray, RFC 8259, The JavaScript Object Notation (JSON) Data Interchange Format, §§ 4, 6 and 8.1. https://datatracker.ietf.org/doc/html/rfc8259",
+      "terms": [
+        "JSON",
+        "RFC 8259",
+        "UTF-8",
+        "IEEE 754",
+        "binary64"
+      ],
+      "paragraphs": [
+        "In order to document the exchange of structured records between independent applications, this note describes the checks performed on JSON files at the point where they enter a shared archive. RFC 8259 requires UTF-8 for exchanges outside a closed ecosystem and specifies how an object is represented as a sequence of members [1]. The intake worksheet records the declared encoding, the parser configuration, and the version of the file used in the comparison.",
+        "The worksheet describe the handling of object members whose names occur repeatedly, since a successful parse alone gives limited information about the values a receiving application will expose. RFC 8259 recommends unique names and describes implementations that report an error, retain repeated members, or expose a single value for a repeated name [1]. The intake report therefore records any repeated name with the relevant record identifier and the observed behavior of the receiving parser.",
+        "The test notes distinguish between a numeral that can be parsed and a value that can be represented exactly by a receiver. For systems that use IEEE 754 binary64 arithmetic, RFC 8259 describes an interoperable integer interval from -9007199254740991 through 9007199254740991, inclusive [1]. In addition, also, the worksheet records the original numeral as text, which lets a reviewer identify divergence between the received value and the literal that was sent.",
+        "The checks described here are limited to records exchanged through the documented intake route and do not establish that the producing application validates its data against the expected schema. An incoming file may contain additional fields that the receiver can parse but does not use under that schema. The archived intake record ties the observed outcomes to the parser settings and supplies the context needed to repeat the comparison when those settings change during maintenance or when the archived records are moved to a replacement system."
+      ],
+      "edits": [
+        [
+          "In order to document",
+          "To document",
+          "冗余",
+          "用不定式简化目的短语，保留原记录目标。"
+        ],
+        [
+          "The worksheet describe",
+          "The worksheet describes",
+          "语法",
+          "单数主语 worksheet 使用第三人称单数谓语。"
+        ],
+        [
+          "In addition, also, the",
+          "In addition, the",
+          "衔接",
+          "删除与 In addition 重复的递进副词。"
+        ]
+      ]
+    }
+  ],
+  "negative": [
+    [
+      "限定强度",
+      "The method may reduce measurement noise.",
+      "may",
+      "will",
+      "hedges"
+    ],
+    [
+      "数字字面",
+      "The threshold was 0.5 for this comparison.",
+      "0.5",
+      "0.50",
+      "numbers"
+    ],
+    [
+      "单位",
+      "The filter retained material with a mass of 4 mg.",
+      "mg",
+      "kg",
+      "units"
+    ],
+    [
+      "图指向",
+      "The response curve is shown in Fig. 2 for the tested range.",
+      "Fig. 2",
+      "Fig. 3",
+      "references"
+    ],
+    [
+      "引文编号",
+      "The method follows the procedure described in [12].",
+      "[12]",
+      "[13]",
+      "citations"
+    ],
+    [
+      "表指向",
+      "The calibration settings are listed in Table 2 for comparison.",
+      "Table 2",
+      "Table 3",
+      "references"
+    ],
+    [
+      "否定",
+      "The revised assay did not detect contamination in the controls.",
+      "did not detect",
+      "did detect",
+      "negation"
+    ],
+    [
+      "量词",
+      "The archive includes all replicate records from the calibration.",
+      "all",
+      "some",
+      "quantifiers"
+    ]
+  ]
+}

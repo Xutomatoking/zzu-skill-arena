@@ -1,0 +1,1338 @@
+{
+  "schema_version": "1.0",
+  "vocabulary_release": "releases/2026-09-04",
+  "case_id": "plos-one-street-view",
+  "processing_status": "processed",
+  "assertions": [
+    {
+      "id": "A1",
+      "subject": {
+        "text": "The study",
+        "normalized": "The study",
+        "entity_id": "urn:nanopub:entity:666d137d38bebb048186c82a036413fcdb80f70ea59d1bdf1089993c5ed8546e"
+      },
+      "object": {
+        "text": "34 cities in Great Britain",
+        "normalized": "34 cities in Great Britain",
+        "entity_id": "urn:nanopub:entity:878bd1c187bea22d07753d6810a0926fd71c716781bcea362c05ac2de700c2b5"
+      },
+      "predicate": {
+        "id": "local:relates_to",
+        "label": "relates to",
+        "vocabulary": "local",
+        "unmapped": true,
+        "source_verb": "sampled"
+      },
+      "modality": "reported",
+      "polarity": "positive",
+      "status": "asserted",
+      "provenance": {
+        "source_id": "P1",
+        "doi": "10.1371/journal.pone.0196521",
+        "title": "Estimating city-level travel patterns using street imagery: A case study of using Google Street View in Britain",
+        "authors": [
+          "Rahul Goel",
+          "Leandro M. T. Garcia",
+          "Anna Goodman",
+          "Rob Johnson",
+          "Rachel Aldred",
+          "Manoradhan Murugesan",
+          "Soren Brage",
+          "Kavi Bhalla",
+          "James Woodcock"
+        ],
+        "year": 2018,
+        "version": null,
+        "metadata_notes": [
+          "version: not reported in available source metadata"
+        ]
+      },
+      "confidence_basis": "Directly reported in the cited methods or results text.",
+      "evidence": {
+        "paragraph_id": "P1P13",
+        "quote_start": 0,
+        "quote_end": 38,
+        "page": 1,
+        "section": null,
+        "locator": null,
+        "view": "paper.pdf",
+        "text_sha256": "1bb2898657ddeda117fd7a70669897f3497c37dc75ff4f17ac308bd7fc55d116",
+        "char_start": 0,
+        "char_end": 38,
+        "quote": "We sampled 34 cities in Great Britain."
+      },
+      "measurement": {
+        "value": 34,
+        "unit": "city",
+        "comparator": "eq"
+      },
+      "claim_state": "confirmed"
+    },
+    {
+      "id": "A2",
+      "subject": {
+        "text": "The study",
+        "normalized": "The study",
+        "entity_id": "urn:nanopub:entity:666d137d38bebb048186c82a036413fcdb80f70ea59d1bdf1089993c5ed8546e"
+      },
+      "object": {
+        "text": "2000 GSV images per city",
+        "normalized": "2000 GSV images per city",
+        "entity_id": "urn:nanopub:entity:1ced74f7d1e64c5ab66313953c00da30d8409e48f6899155f13073dd82e80b80"
+      },
+      "predicate": {
+        "id": "local:relates_to",
+        "label": "relates to",
+        "vocabulary": "local",
+        "unmapped": true,
+        "source_verb": "accessed"
+      },
+      "modality": "reported",
+      "polarity": "positive",
+      "status": "asserted",
+      "provenance": {
+        "source_id": "P1",
+        "doi": "10.1371/journal.pone.0196521",
+        "title": "Estimating city-level travel patterns using street imagery: A case study of using Google Street View in Britain",
+        "authors": [
+          "Rahul Goel",
+          "Leandro M. T. Garcia",
+          "Anna Goodman",
+          "Rob Johnson",
+          "Rachel Aldred",
+          "Manoradhan Murugesan",
+          "Soren Brage",
+          "Kavi Bhalla",
+          "James Woodcock"
+        ],
+        "year": 2018,
+        "version": null,
+        "metadata_notes": [
+          "version: not reported in available source metadata"
+        ]
+      },
+      "confidence_basis": "Directly reported in the cited methods or results text.",
+      "evidence": {
+        "paragraph_id": "P1P13",
+        "quote_start": 39,
+        "quote_end": 108,
+        "page": 1,
+        "section": null,
+        "locator": null,
+        "view": "paper.pdf",
+        "text_sha256": "1bb2898657ddeda117fd7a70669897f3497c37dc75ff4f17ac308bd7fc55d116",
+        "char_start": 39,
+        "char_end": 108,
+        "quote": "In each city, we accessed 2000 GSV images from 1000 random locations."
+      },
+      "measurement": {
+        "value": 2000,
+        "unit": "image/city",
+        "comparator": "eq"
+      },
+      "claim_state": "confirmed"
+    },
+    {
+      "id": "A3",
+      "subject": {
+        "text": "The study",
+        "normalized": "The study",
+        "entity_id": "urn:nanopub:entity:666d137d38bebb048186c82a036413fcdb80f70ea59d1bdf1089993c5ed8546e"
+      },
+      "object": {
+        "text": "GSV images from 1000 random locations per city",
+        "normalized": "GSV images from 1000 random locations per city",
+        "entity_id": "urn:nanopub:entity:f623a75b1177a031eaa20494e54f9be896692debc88f1fce615ff383924886a1"
+      },
+      "predicate": {
+        "id": "local:relates_to",
+        "label": "relates to",
+        "vocabulary": "local",
+        "unmapped": true,
+        "source_verb": "accessed"
+      },
+      "modality": "reported",
+      "polarity": "positive",
+      "status": "asserted",
+      "provenance": {
+        "source_id": "P1",
+        "doi": "10.1371/journal.pone.0196521",
+        "title": "Estimating city-level travel patterns using street imagery: A case study of using Google Street View in Britain",
+        "authors": [
+          "Rahul Goel",
+          "Leandro M. T. Garcia",
+          "Anna Goodman",
+          "Rob Johnson",
+          "Rachel Aldred",
+          "Manoradhan Murugesan",
+          "Soren Brage",
+          "Kavi Bhalla",
+          "James Woodcock"
+        ],
+        "year": 2018,
+        "version": null,
+        "metadata_notes": [
+          "version: not reported in available source metadata"
+        ]
+      },
+      "confidence_basis": "Directly reported in the cited methods or results text.",
+      "evidence": {
+        "paragraph_id": "P1P13",
+        "quote_start": 39,
+        "quote_end": 108,
+        "page": 1,
+        "section": null,
+        "locator": null,
+        "view": "paper.pdf",
+        "text_sha256": "1bb2898657ddeda117fd7a70669897f3497c37dc75ff4f17ac308bd7fc55d116",
+        "char_start": 39,
+        "char_end": 108,
+        "quote": "In each city, we accessed 2000 GSV images from 1000 random locations."
+      },
+      "measurement": {
+        "value": 1000,
+        "unit": "location/city",
+        "comparator": "eq"
+      },
+      "claim_state": "confirmed"
+    },
+    {
+      "id": "A4",
+      "subject": {
+        "text": "The study",
+        "normalized": "The study",
+        "entity_id": "urn:nanopub:entity:666d137d38bebb048186c82a036413fcdb80f70ea59d1bdf1089993c5ed8546e"
+      },
+      "object": {
+        "text": "images overlapping the 2011 Census and 2011–2013 APS time periods",
+        "normalized": "images overlapping the 2011 Census and 2011–2013 APS time periods",
+        "entity_id": "urn:nanopub:entity:4909a6cdec5d33f2b49217b86498397fa34796ded6b4d38bbcd56eafe6b08ce1"
+      },
+      "predicate": {
+        "id": "local:relates_to",
+        "label": "relates to",
+        "vocabulary": "local",
+        "unmapped": true,
+        "source_verb": "selected"
+      },
+      "modality": "reported",
+      "polarity": "positive",
+      "status": "asserted",
+      "provenance": {
+        "source_id": "P1",
+        "doi": "10.1371/journal.pone.0196521",
+        "title": "Estimating city-level travel patterns using street imagery: A case study of using Google Street View in Britain",
+        "authors": [
+          "Rahul Goel",
+          "Leandro M. T. Garcia",
+          "Anna Goodman",
+          "Rob Johnson",
+          "Rachel Aldred",
+          "Manoradhan Murugesan",
+          "Soren Brage",
+          "Kavi Bhalla",
+          "James Woodcock"
+        ],
+        "year": 2018,
+        "version": null,
+        "metadata_notes": [
+          "version: not reported in available source metadata"
+        ]
+      },
+      "confidence_basis": "Directly reported in the cited methods or results text.",
+      "evidence": {
+        "paragraph_id": "P1P13",
+        "quote_start": 109,
+        "quote_end": 233,
+        "page": 1,
+        "section": null,
+        "locator": null,
+        "view": "paper.pdf",
+        "text_sha256": "1bb2898657ddeda117fd7a70669897f3497c37dc75ff4f17ac308bd7fc55d116",
+        "char_start": 109,
+        "char_end": 233,
+        "quote": "We selected archived images from time periods overlapping with the 2011 Census and the 2011–2013 Active People Survey (APS)."
+      },
+      "claim_state": "confirmed"
+    },
+    {
+      "id": "A5",
+      "subject": {
+        "text": "The study",
+        "normalized": "The study",
+        "entity_id": "urn:nanopub:entity:666d137d38bebb048186c82a036413fcdb80f70ea59d1bdf1089993c5ed8546e"
+      },
+      "object": {
+        "text": "images into seven road-user categories",
+        "normalized": "images into seven road-user categories",
+        "entity_id": "urn:nanopub:entity:9190c91b82b3689f44cff1f3bba417cfcedf049e9ca2c18ad354ad877c8ee982"
+      },
+      "predicate": {
+        "id": "local:relates_to",
+        "label": "relates to",
+        "vocabulary": "local",
+        "unmapped": true,
+        "source_verb": "annotated"
+      },
+      "modality": "reported",
+      "polarity": "positive",
+      "status": "asserted",
+      "provenance": {
+        "source_id": "P1",
+        "doi": "10.1371/journal.pone.0196521",
+        "title": "Estimating city-level travel patterns using street imagery: A case study of using Google Street View in Britain",
+        "authors": [
+          "Rahul Goel",
+          "Leandro M. T. Garcia",
+          "Anna Goodman",
+          "Rob Johnson",
+          "Rachel Aldred",
+          "Manoradhan Murugesan",
+          "Soren Brage",
+          "Kavi Bhalla",
+          "James Woodcock"
+        ],
+        "year": 2018,
+        "version": null,
+        "metadata_notes": [
+          "version: not reported in available source metadata"
+        ]
+      },
+      "confidence_basis": "Directly reported in the cited methods or results text.",
+      "evidence": {
+        "paragraph_id": "P1P13",
+        "quote_start": 234,
+        "quote_end": 303,
+        "page": 1,
+        "section": null,
+        "locator": null,
+        "view": "paper.pdf",
+        "text_sha256": "1bb2898657ddeda117fd7a70669897f3497c37dc75ff4f17ac308bd7fc55d116",
+        "char_start": 234,
+        "char_end": 303,
+        "quote": "We manually annotated the images into seven categories of road users."
+      },
+      "measurement": {
+        "value": 7,
+        "unit": "category",
+        "comparator": "eq"
+      },
+      "claim_state": "confirmed"
+    },
+    {
+      "id": "A6",
+      "subject": {
+        "text": "The regression models",
+        "normalized": "The regression models",
+        "entity_id": "urn:nanopub:entity:179c246978852e8c6def558e217084658451a3cd96f82212e2ad286d2119ab78"
+      },
+      "object": {
+        "text": "image counts of road users as predictors",
+        "normalized": "image counts of road users as predictors",
+        "entity_id": "urn:nanopub:entity:f9b59d813f9f1ca2336c03587614a7142e6037c698be19f84098050aa2d2b368"
+      },
+      "predicate": {
+        "id": "local:relates_to",
+        "label": "relates to",
+        "vocabulary": "local",
+        "unmapped": true,
+        "source_verb": "with"
+      },
+      "modality": "reported",
+      "polarity": "positive",
+      "status": "asserted",
+      "provenance": {
+        "source_id": "P1",
+        "doi": "10.1371/journal.pone.0196521",
+        "title": "Estimating city-level travel patterns using street imagery: A case study of using Google Street View in Britain",
+        "authors": [
+          "Rahul Goel",
+          "Leandro M. T. Garcia",
+          "Anna Goodman",
+          "Rob Johnson",
+          "Rachel Aldred",
+          "Manoradhan Murugesan",
+          "Soren Brage",
+          "Kavi Bhalla",
+          "James Woodcock"
+        ],
+        "year": 2018,
+        "version": null,
+        "metadata_notes": [
+          "version: not reported in available source metadata"
+        ]
+      },
+      "confidence_basis": "Directly reported in the cited methods or results text.",
+      "evidence": {
+        "paragraph_id": "P1P13",
+        "quote_start": 304,
+        "quote_end": 389,
+        "page": 1,
+        "section": null,
+        "locator": null,
+        "view": "paper.pdf",
+        "text_sha256": "1bb2898657ddeda117fd7a70669897f3497c37dc75ff4f17ac308bd7fc55d116",
+        "char_start": 304,
+        "char_end": 389,
+        "quote": "We developed regression models with the counts of images of road users as predictors."
+      },
+      "claim_state": "confirmed"
+    },
+    {
+      "id": "A7",
+      "subject": {
+        "text": "GSV counts of cyclists",
+        "normalized": "GSV counts of cyclists",
+        "entity_id": "urn:nanopub:entity:64b7ae9a80bda0e757b2293e063b0b7ceb894beea537c5a670b2412e5d6326e9"
+      },
+      "object": {
+        "text": "Census commute cycling share",
+        "normalized": "Census commute cycling share",
+        "entity_id": "urn:nanopub:entity:2432d6587d07bdb30f2b5124b0bf0a1a893f73c5864d874d697f23b7acce3530"
+      },
+      "predicate": {
+        "id": "local:relates_to",
+        "label": "relates to",
+        "vocabulary": "local",
+        "unmapped": true,
+        "source_verb": "correlations"
+      },
+      "modality": "reported",
+      "polarity": "positive",
+      "status": "asserted",
+      "provenance": {
+        "source_id": "P1",
+        "doi": "10.1371/journal.pone.0196521",
+        "title": "Estimating city-level travel patterns using street imagery: A case study of using Google Street View in Britain",
+        "authors": [
+          "Rahul Goel",
+          "Leandro M. T. Garcia",
+          "Anna Goodman",
+          "Rob Johnson",
+          "Rachel Aldred",
+          "Manoradhan Murugesan",
+          "Soren Brage",
+          "Kavi Bhalla",
+          "James Woodcock"
+        ],
+        "year": 2018,
+        "version": null,
+        "metadata_notes": [
+          "version: not reported in available source metadata"
+        ]
+      },
+      "confidence_basis": "Directly reported in the cited methods or results text.",
+      "evidence": {
+        "paragraph_id": "P1P20",
+        "quote_start": 0,
+        "quote_end": 114,
+        "page": 1,
+        "section": null,
+        "locator": null,
+        "view": "paper.pdf",
+        "text_sha256": "6b6d685ce9cb373f9812a4bdc5427d42ed32d0f11cd01966282d66ee3d736ddb",
+        "char_start": 0,
+        "char_end": 114,
+        "quote": "We found high correlations between GSV counts of cyclists (‘GSV-cyclists’) and cycle commute mode share (r = 0.92)"
+      },
+      "measurement": {
+        "value": 0.92,
+        "unit": "r",
+        "comparator": "eq"
+      },
+      "claim_state": "confirmed"
+    },
+    {
+      "id": "A8",
+      "subject": {
+        "text": "GSV counts of cyclists",
+        "normalized": "GSV counts of cyclists",
+        "entity_id": "urn:nanopub:entity:64b7ae9a80bda0e757b2293e063b0b7ceb894beea537c5a670b2412e5d6326e9"
+      },
+      "object": {
+        "text": "past-month cycling participation",
+        "normalized": "past-month cycling participation",
+        "entity_id": "urn:nanopub:entity:10dea3062f35f5f1716a8f64f942a4e9b97a741b3ef35248217f8a4f84bfe073"
+      },
+      "predicate": {
+        "id": "local:relates_to",
+        "label": "relates to",
+        "vocabulary": "local",
+        "unmapped": true,
+        "source_verb": "correlations"
+      },
+      "modality": "reported",
+      "polarity": "positive",
+      "status": "asserted",
+      "provenance": {
+        "source_id": "P1",
+        "doi": "10.1371/journal.pone.0196521",
+        "title": "Estimating city-level travel patterns using street imagery: A case study of using Google Street View in Britain",
+        "authors": [
+          "Rahul Goel",
+          "Leandro M. T. Garcia",
+          "Anna Goodman",
+          "Rob Johnson",
+          "Rachel Aldred",
+          "Manoradhan Murugesan",
+          "Soren Brage",
+          "Kavi Bhalla",
+          "James Woodcock"
+        ],
+        "year": 2018,
+        "version": null,
+        "metadata_notes": [
+          "version: not reported in available source metadata"
+        ]
+      },
+      "confidence_basis": "Directly reported in the cited methods or results text.",
+      "evidence": {
+        "paragraph_id": "P1P20",
+        "quote_start": 0,
+        "quote_end": 144,
+        "page": 1,
+        "section": null,
+        "locator": null,
+        "view": "paper.pdf",
+        "text_sha256": "6b6d685ce9cb373f9812a4bdc5427d42ed32d0f11cd01966282d66ee3d736ddb",
+        "char_start": 0,
+        "char_end": 144,
+        "quote": "We found high correlations between GSV counts of cyclists (‘GSV-cyclists’) and cycle commute mode share (r = 0.92)/past-month cycling (r = 0.90)"
+      },
+      "measurement": {
+        "value": 0.9,
+        "unit": "r",
+        "comparator": "eq"
+      },
+      "claim_state": "confirmed"
+    },
+    {
+      "id": "A9",
+      "subject": {
+        "text": "GSV pedestrian counts",
+        "normalized": "GSV pedestrian counts",
+        "entity_id": "urn:nanopub:entity:6429eae2cd8aa74fe00236de471e921de724473157be65cf6d904c9dd844cbd0"
+      },
+      "object": {
+        "text": "past-month walking for transport",
+        "normalized": "past-month walking for transport",
+        "entity_id": "urn:nanopub:entity:2fc41e9579e0ccb89617f2e07b26b4c1e6ca64488f05ff55063ab51b9a7ef528"
+      },
+      "predicate": {
+        "id": "local:relates_to",
+        "label": "relates to",
+        "vocabulary": "local",
+        "unmapped": true,
+        "source_verb": "correlated"
+      },
+      "modality": "reported",
+      "polarity": "positive",
+      "status": "asserted",
+      "provenance": {
+        "source_id": "P1",
+        "doi": "10.1371/journal.pone.0196521",
+        "title": "Estimating city-level travel patterns using street imagery: A case study of using Google Street View in Britain",
+        "authors": [
+          "Rahul Goel",
+          "Leandro M. T. Garcia",
+          "Anna Goodman",
+          "Rob Johnson",
+          "Rachel Aldred",
+          "Manoradhan Murugesan",
+          "Soren Brage",
+          "Kavi Bhalla",
+          "James Woodcock"
+        ],
+        "year": 2018,
+        "version": null,
+        "metadata_notes": [
+          "version: not reported in available source metadata"
+        ]
+      },
+      "confidence_basis": "Directly reported in the cited methods or results text.",
+      "evidence": {
+        "paragraph_id": "P1P20",
+        "quote_start": 156,
+        "quote_end": 246,
+        "page": 1,
+        "section": null,
+        "locator": null,
+        "view": "paper.pdf",
+        "text_sha256": "6b6d685ce9cb373f9812a4bdc5427d42ed32d0f11cd01966282d66ee3d736ddb",
+        "char_start": 156,
+        "char_end": 246,
+        "quote": "GSV-pedestrians was moderately correlated with past-month walking for transport (r = 0.46)"
+      },
+      "measurement": {
+        "value": 0.46,
+        "unit": "r",
+        "comparator": "eq"
+      },
+      "claim_state": "confirmed"
+    },
+    {
+      "id": "A10",
+      "subject": {
+        "text": "GSV motorcycle counts",
+        "normalized": "GSV motorcycle counts",
+        "entity_id": "urn:nanopub:entity:dfb0dbd20b5fa887fd51daad7355a4dea2212d6b7693871734acf31e261c62ba"
+      },
+      "object": {
+        "text": "motorcycle commute share",
+        "normalized": "motorcycle commute share",
+        "entity_id": "urn:nanopub:entity:e3fc523676e239f7005e99cb498000ca7b89b19adeff05e607ed3f61650e8298"
+      },
+      "predicate": {
+        "id": "local:relates_to",
+        "label": "relates to",
+        "vocabulary": "local",
+        "unmapped": true,
+        "source_verb": "correlated"
+      },
+      "modality": "reported",
+      "polarity": "positive",
+      "status": "asserted",
+      "provenance": {
+        "source_id": "P1",
+        "doi": "10.1371/journal.pone.0196521",
+        "title": "Estimating city-level travel patterns using street imagery: A case study of using Google Street View in Britain",
+        "authors": [
+          "Rahul Goel",
+          "Leandro M. T. Garcia",
+          "Anna Goodman",
+          "Rob Johnson",
+          "Rachel Aldred",
+          "Manoradhan Murugesan",
+          "Soren Brage",
+          "Kavi Bhalla",
+          "James Woodcock"
+        ],
+        "year": 2018,
+        "version": null,
+        "metadata_notes": [
+          "version: not reported in available source metadata"
+        ]
+      },
+      "confidence_basis": "Directly reported in the cited methods or results text.",
+      "evidence": {
+        "paragraph_id": "P1P20",
+        "quote_start": 248,
+        "quote_end": 334,
+        "page": 1,
+        "section": null,
+        "locator": null,
+        "view": "paper.pdf",
+        "text_sha256": "6b6d685ce9cb373f9812a4bdc5427d42ed32d0f11cd01966282d66ee3d736ddb",
+        "char_start": 248,
+        "char_end": 334,
+        "quote": "GSV-motorcycles was moderately correlated with commute share of motorcycles (r = 0.44)"
+      },
+      "measurement": {
+        "value": 0.44,
+        "unit": "r",
+        "comparator": "eq"
+      },
+      "claim_state": "confirmed"
+    },
+    {
+      "id": "A11",
+      "subject": {
+        "text": "GSV bus counts",
+        "normalized": "GSV bus counts",
+        "entity_id": "urn:nanopub:entity:3d0425fd5916831e3e3b6068d2288327ff82cca4366b0979f883ad83470a68bb"
+      },
+      "object": {
+        "text": "combined walking and public transport commute share",
+        "normalized": "combined walking and public transport commute share",
+        "entity_id": "urn:nanopub:entity:c873abbcc59c8d8dd07cff05b2fb2287c9b469862ab4e2755f40d0a35703ff11"
+      },
+      "predicate": {
+        "id": "local:relates_to",
+        "label": "relates to",
+        "vocabulary": "local",
+        "unmapped": true,
+        "source_verb": "correlated"
+      },
+      "modality": "reported",
+      "polarity": "positive",
+      "status": "asserted",
+      "provenance": {
+        "source_id": "P1",
+        "doi": "10.1371/journal.pone.0196521",
+        "title": "Estimating city-level travel patterns using street imagery: A case study of using Google Street View in Britain",
+        "authors": [
+          "Rahul Goel",
+          "Leandro M. T. Garcia",
+          "Anna Goodman",
+          "Rob Johnson",
+          "Rachel Aldred",
+          "Manoradhan Murugesan",
+          "Soren Brage",
+          "Kavi Bhalla",
+          "James Woodcock"
+        ],
+        "year": 2018,
+        "version": null,
+        "metadata_notes": [
+          "version: not reported in available source metadata"
+        ]
+      },
+      "confidence_basis": "Directly reported in the cited methods or results text.",
+      "evidence": {
+        "paragraph_id": "P1P20",
+        "quote_start": 340,
+        "quote_end": 434,
+        "page": 1,
+        "section": null,
+        "locator": null,
+        "view": "paper.pdf",
+        "text_sha256": "6b6d685ce9cb373f9812a4bdc5427d42ed32d0f11cd01966282d66ee3d736ddb",
+        "char_start": 340,
+        "char_end": 434,
+        "quote": "GSV-buses was highly correlated with commute share of walking plus public transport (r = 0.81)"
+      },
+      "measurement": {
+        "value": 0.81,
+        "unit": "r",
+        "comparator": "eq"
+      },
+      "claim_state": "confirmed"
+    },
+    {
+      "id": "A12",
+      "subject": {
+        "text": "GSV car counts",
+        "normalized": "GSV car counts",
+        "entity_id": "urn:nanopub:entity:41a4315fd1417768525f0cc9d40d2cf17d997580a2c3b99046b9a72bcf6b34cf"
+      },
+      "object": {
+        "text": "car commute mode share",
+        "normalized": "car commute mode share",
+        "entity_id": "urn:nanopub:entity:34c71a9798b1896c51515bcdaa6c752baf4f15a75a1b710cd4e8b46834044c5c"
+      },
+      "predicate": {
+        "id": "local:relates_to",
+        "label": "relates to",
+        "vocabulary": "local",
+        "unmapped": true,
+        "source_verb": "not correlated"
+      },
+      "modality": "reported",
+      "polarity": "negative",
+      "status": "asserted",
+      "provenance": {
+        "source_id": "P1",
+        "doi": "10.1371/journal.pone.0196521",
+        "title": "Estimating city-level travel patterns using street imagery: A case study of using Google Street View in Britain",
+        "authors": [
+          "Rahul Goel",
+          "Leandro M. T. Garcia",
+          "Anna Goodman",
+          "Rob Johnson",
+          "Rachel Aldred",
+          "Manoradhan Murugesan",
+          "Soren Brage",
+          "Kavi Bhalla",
+          "James Woodcock"
+        ],
+        "year": 2018,
+        "version": null,
+        "metadata_notes": [
+          "version: not reported in available source metadata"
+        ]
+      },
+      "confidence_basis": "Directly reported in the cited methods or results text.",
+      "evidence": {
+        "paragraph_id": "P1P20",
+        "quote_start": 436,
+        "quote_end": 501,
+        "page": 1,
+        "section": null,
+        "locator": null,
+        "view": "paper.pdf",
+        "text_sha256": "6b6d685ce9cb373f9812a4bdc5427d42ed32d0f11cd01966282d66ee3d736ddb",
+        "char_start": 436,
+        "char_end": 501,
+        "quote": "GSVcar was not correlated with car commute mode share (r = –0.12)"
+      },
+      "measurement": {
+        "value": -0.12,
+        "unit": "r",
+        "comparator": "eq"
+      },
+      "claim_state": "negated"
+    },
+    {
+      "id": "A13",
+      "subject": {
+        "text": "The authors",
+        "normalized": "The authors",
+        "entity_id": "urn:nanopub:entity:61b9fc076495d7d61d0431c9d97da40648e2cbf2b795f014d195d78910f14680"
+      },
+      "object": {
+        "text": "7101 images containing pedestrians",
+        "normalized": "7101 images containing pedestrians",
+        "entity_id": "urn:nanopub:entity:8d46f7646ef4a339c25bf1e91bc14262192904a4115437d8b80ad9109d99ed92"
+      },
+      "predicate": {
+        "id": "local:relates_to",
+        "label": "relates to",
+        "vocabulary": "local",
+        "unmapped": true,
+        "source_verb": "observed"
+      },
+      "modality": "reported",
+      "polarity": "positive",
+      "status": "asserted",
+      "provenance": {
+        "source_id": "P1",
+        "doi": "10.1371/journal.pone.0196521",
+        "title": "Estimating city-level travel patterns using street imagery: A case study of using Google Street View in Britain",
+        "authors": [
+          "Rahul Goel",
+          "Leandro M. T. Garcia",
+          "Anna Goodman",
+          "Rob Johnson",
+          "Rachel Aldred",
+          "Manoradhan Murugesan",
+          "Soren Brage",
+          "Kavi Bhalla",
+          "James Woodcock"
+        ],
+        "year": 2018,
+        "version": null,
+        "metadata_notes": [
+          "version: not reported in available source metadata"
+        ]
+      },
+      "confidence_basis": "Directly reported in the cited methods or results text.",
+      "evidence": {
+        "paragraph_id": "P1P84",
+        "quote_start": 86,
+        "quote_end": 215,
+        "page": 10,
+        "section": null,
+        "locator": null,
+        "view": "paper.pdf",
+        "text_sha256": "386a990f13b096f809f55063c6ff437ef319cf72be11ae61f0de63d6cb00574c",
+        "char_start": 86,
+        "char_end": 215,
+        "quote": "From a total of 68000 images, we observed the following number of images with at least one of these road users—7101 (pedestrians)"
+      },
+      "measurement": {
+        "value": 7101,
+        "unit": "image",
+        "comparator": "eq"
+      },
+      "conditions": [
+        {
+          "text": "Within the 68,000-image corpus; one image may contain multiple road-user categories."
+        }
+      ],
+      "claim_state": "confirmed"
+    },
+    {
+      "id": "A14",
+      "subject": {
+        "text": "The authors",
+        "normalized": "The authors",
+        "entity_id": "urn:nanopub:entity:61b9fc076495d7d61d0431c9d97da40648e2cbf2b795f014d195d78910f14680"
+      },
+      "object": {
+        "text": "620 images containing cyclists",
+        "normalized": "620 images containing cyclists",
+        "entity_id": "urn:nanopub:entity:0416df6ff789cb4367e43031603a902ea0622173f9fcdf910c8424c6a78be237"
+      },
+      "predicate": {
+        "id": "local:relates_to",
+        "label": "relates to",
+        "vocabulary": "local",
+        "unmapped": true,
+        "source_verb": "observed"
+      },
+      "modality": "reported",
+      "polarity": "positive",
+      "status": "asserted",
+      "provenance": {
+        "source_id": "P1",
+        "doi": "10.1371/journal.pone.0196521",
+        "title": "Estimating city-level travel patterns using street imagery: A case study of using Google Street View in Britain",
+        "authors": [
+          "Rahul Goel",
+          "Leandro M. T. Garcia",
+          "Anna Goodman",
+          "Rob Johnson",
+          "Rachel Aldred",
+          "Manoradhan Murugesan",
+          "Soren Brage",
+          "Kavi Bhalla",
+          "James Woodcock"
+        ],
+        "year": 2018,
+        "version": null,
+        "metadata_notes": [
+          "version: not reported in available source metadata"
+        ]
+      },
+      "confidence_basis": "Directly reported in the cited methods or results text.",
+      "evidence": {
+        "paragraph_id": "P1P84",
+        "quote_start": 86,
+        "quote_end": 231,
+        "page": 10,
+        "section": null,
+        "locator": null,
+        "view": "paper.pdf",
+        "text_sha256": "386a990f13b096f809f55063c6ff437ef319cf72be11ae61f0de63d6cb00574c",
+        "char_start": 86,
+        "char_end": 231,
+        "quote": "From a total of 68000 images, we observed the following number of images with at least one of these road users—7101 (pedestrians), 620 (cyclists)"
+      },
+      "measurement": {
+        "value": 620,
+        "unit": "image",
+        "comparator": "eq"
+      },
+      "conditions": [
+        {
+          "text": "Within the 68,000-image corpus; one image may contain multiple road-user categories."
+        }
+      ],
+      "claim_state": "confirmed"
+    },
+    {
+      "id": "A15",
+      "subject": {
+        "text": "The authors",
+        "normalized": "The authors",
+        "entity_id": "urn:nanopub:entity:61b9fc076495d7d61d0431c9d97da40648e2cbf2b795f014d195d78910f14680"
+      },
+      "object": {
+        "text": "534 images containing parked cycles",
+        "normalized": "534 images containing parked cycles",
+        "entity_id": "urn:nanopub:entity:cb7905bc09b63e95c4e2a88d1f85de50c220b5d21ba369d58148c4fbc42e1c9f"
+      },
+      "predicate": {
+        "id": "local:relates_to",
+        "label": "relates to",
+        "vocabulary": "local",
+        "unmapped": true,
+        "source_verb": "observed"
+      },
+      "modality": "reported",
+      "polarity": "positive",
+      "status": "asserted",
+      "provenance": {
+        "source_id": "P1",
+        "doi": "10.1371/journal.pone.0196521",
+        "title": "Estimating city-level travel patterns using street imagery: A case study of using Google Street View in Britain",
+        "authors": [
+          "Rahul Goel",
+          "Leandro M. T. Garcia",
+          "Anna Goodman",
+          "Rob Johnson",
+          "Rachel Aldred",
+          "Manoradhan Murugesan",
+          "Soren Brage",
+          "Kavi Bhalla",
+          "James Woodcock"
+        ],
+        "year": 2018,
+        "version": null,
+        "metadata_notes": [
+          "version: not reported in available source metadata"
+        ]
+      },
+      "confidence_basis": "Directly reported in the cited methods or results text.",
+      "evidence": {
+        "paragraph_id": "P1P84",
+        "quote_start": 86,
+        "quote_end": 252,
+        "page": 10,
+        "section": null,
+        "locator": null,
+        "view": "paper.pdf",
+        "text_sha256": "386a990f13b096f809f55063c6ff437ef319cf72be11ae61f0de63d6cb00574c",
+        "char_start": 86,
+        "char_end": 252,
+        "quote": "From a total of 68000 images, we observed the following number of images with at least one of these road users—7101 (pedestrians), 620 (cyclists), 534 (parked cycles)"
+      },
+      "measurement": {
+        "value": 534,
+        "unit": "image",
+        "comparator": "eq"
+      },
+      "conditions": [
+        {
+          "text": "Within the 68,000-image corpus; one image may contain multiple road-user categories."
+        }
+      ],
+      "claim_state": "confirmed"
+    },
+    {
+      "id": "A16",
+      "subject": {
+        "text": "The authors",
+        "normalized": "The authors",
+        "entity_id": "urn:nanopub:entity:61b9fc076495d7d61d0431c9d97da40648e2cbf2b795f014d195d78910f14680"
+      },
+      "object": {
+        "text": "48900 images containing cars",
+        "normalized": "48900 images containing cars",
+        "entity_id": "urn:nanopub:entity:18f7238e8b2588bf5f4f00cf4117d0e4f46caf37a40d27c0ba6edd852f7ffee5"
+      },
+      "predicate": {
+        "id": "local:relates_to",
+        "label": "relates to",
+        "vocabulary": "local",
+        "unmapped": true,
+        "source_verb": "observed"
+      },
+      "modality": "reported",
+      "polarity": "positive",
+      "status": "asserted",
+      "provenance": {
+        "source_id": "P1",
+        "doi": "10.1371/journal.pone.0196521",
+        "title": "Estimating city-level travel patterns using street imagery: A case study of using Google Street View in Britain",
+        "authors": [
+          "Rahul Goel",
+          "Leandro M. T. Garcia",
+          "Anna Goodman",
+          "Rob Johnson",
+          "Rachel Aldred",
+          "Manoradhan Murugesan",
+          "Soren Brage",
+          "Kavi Bhalla",
+          "James Woodcock"
+        ],
+        "year": 2018,
+        "version": null,
+        "metadata_notes": [
+          "version: not reported in available source metadata"
+        ]
+      },
+      "confidence_basis": "Directly reported in the cited methods or results text.",
+      "evidence": {
+        "paragraph_id": "P1P84",
+        "quote_start": 86,
+        "quote_end": 266,
+        "page": 10,
+        "section": null,
+        "locator": null,
+        "view": "paper.pdf",
+        "text_sha256": "386a990f13b096f809f55063c6ff437ef319cf72be11ae61f0de63d6cb00574c",
+        "char_start": 86,
+        "char_end": 266,
+        "quote": "From a total of 68000 images, we observed the following number of images with at least one of these road users—7101 (pedestrians), 620 (cyclists), 534 (parked cycles), 48900 (cars)"
+      },
+      "measurement": {
+        "value": 48900,
+        "unit": "image",
+        "comparator": "eq"
+      },
+      "conditions": [
+        {
+          "text": "Within the 68,000-image corpus; one image may contain multiple road-user categories."
+        }
+      ],
+      "claim_state": "confirmed"
+    },
+    {
+      "id": "A17",
+      "subject": {
+        "text": "The authors",
+        "normalized": "The authors",
+        "entity_id": "urn:nanopub:entity:61b9fc076495d7d61d0431c9d97da40648e2cbf2b795f014d195d78910f14680"
+      },
+      "object": {
+        "text": "366 images containing motorcycles",
+        "normalized": "366 images containing motorcycles",
+        "entity_id": "urn:nanopub:entity:ee3d4fcf069c3f4cc82cc1e8af8a97c879d9164519a6383769b580ed51447ad0"
+      },
+      "predicate": {
+        "id": "local:relates_to",
+        "label": "relates to",
+        "vocabulary": "local",
+        "unmapped": true,
+        "source_verb": "observed"
+      },
+      "modality": "reported",
+      "polarity": "positive",
+      "status": "asserted",
+      "provenance": {
+        "source_id": "P1",
+        "doi": "10.1371/journal.pone.0196521",
+        "title": "Estimating city-level travel patterns using street imagery: A case study of using Google Street View in Britain",
+        "authors": [
+          "Rahul Goel",
+          "Leandro M. T. Garcia",
+          "Anna Goodman",
+          "Rob Johnson",
+          "Rachel Aldred",
+          "Manoradhan Murugesan",
+          "Soren Brage",
+          "Kavi Bhalla",
+          "James Woodcock"
+        ],
+        "year": 2018,
+        "version": null,
+        "metadata_notes": [
+          "version: not reported in available source metadata"
+        ]
+      },
+      "confidence_basis": "Directly reported in the cited methods or results text.",
+      "evidence": {
+        "paragraph_id": "P1P84",
+        "quote_start": 86,
+        "quote_end": 285,
+        "page": 10,
+        "section": null,
+        "locator": null,
+        "view": "paper.pdf",
+        "text_sha256": "386a990f13b096f809f55063c6ff437ef319cf72be11ae61f0de63d6cb00574c",
+        "char_start": 86,
+        "char_end": 285,
+        "quote": "From a total of 68000 images, we observed the following number of images with at least one of these road users—7101 (pedestrians), 620 (cyclists), 534 (parked cycles), 48900 (cars), 366 (motorcycles)"
+      },
+      "measurement": {
+        "value": 366,
+        "unit": "image",
+        "comparator": "eq"
+      },
+      "conditions": [
+        {
+          "text": "Within the 68,000-image corpus; one image may contain multiple road-user categories."
+        }
+      ],
+      "claim_state": "confirmed"
+    },
+    {
+      "id": "A18",
+      "subject": {
+        "text": "The authors",
+        "normalized": "The authors",
+        "entity_id": "urn:nanopub:entity:61b9fc076495d7d61d0431c9d97da40648e2cbf2b795f014d195d78910f14680"
+      },
+      "object": {
+        "text": "925 images containing buses",
+        "normalized": "925 images containing buses",
+        "entity_id": "urn:nanopub:entity:b80e76ea581aaa872ca692765070b4a02be0abe5841c60d51bfc1f04af907cf8"
+      },
+      "predicate": {
+        "id": "local:relates_to",
+        "label": "relates to",
+        "vocabulary": "local",
+        "unmapped": true,
+        "source_verb": "observed"
+      },
+      "modality": "reported",
+      "polarity": "positive",
+      "status": "asserted",
+      "provenance": {
+        "source_id": "P1",
+        "doi": "10.1371/journal.pone.0196521",
+        "title": "Estimating city-level travel patterns using street imagery: A case study of using Google Street View in Britain",
+        "authors": [
+          "Rahul Goel",
+          "Leandro M. T. Garcia",
+          "Anna Goodman",
+          "Rob Johnson",
+          "Rachel Aldred",
+          "Manoradhan Murugesan",
+          "Soren Brage",
+          "Kavi Bhalla",
+          "James Woodcock"
+        ],
+        "year": 2018,
+        "version": null,
+        "metadata_notes": [
+          "version: not reported in available source metadata"
+        ]
+      },
+      "confidence_basis": "Directly reported in the cited methods or results text.",
+      "evidence": {
+        "paragraph_id": "P1P84",
+        "quote_start": 86,
+        "quote_end": 295,
+        "page": 10,
+        "section": null,
+        "locator": null,
+        "view": "paper.pdf",
+        "text_sha256": "386a990f13b096f809f55063c6ff437ef319cf72be11ae61f0de63d6cb00574c",
+        "char_start": 86,
+        "char_end": 295,
+        "quote": "From a total of 68000 images, we observed the following number of images with at least one of these road users—7101 (pedestrians), 620 (cyclists), 534 (parked cycles), 48900 (cars), 366 (motorcycles), 925(bus)"
+      },
+      "measurement": {
+        "value": 925,
+        "unit": "image",
+        "comparator": "eq"
+      },
+      "conditions": [
+        {
+          "text": "Within the 68,000-image corpus; one image may contain multiple road-user categories."
+        }
+      ],
+      "claim_state": "confirmed"
+    },
+    {
+      "id": "A19",
+      "subject": {
+        "text": "The authors",
+        "normalized": "The authors",
+        "entity_id": "urn:nanopub:entity:61b9fc076495d7d61d0431c9d97da40648e2cbf2b795f014d195d78910f14680"
+      },
+      "object": {
+        "text": "11184 images containing vans or trucks",
+        "normalized": "11184 images containing vans or trucks",
+        "entity_id": "urn:nanopub:entity:9c1cbb303f7c5b841eab046c764c1a411c58f2ca6efaf07cacdfac3c0c3b3b1d"
+      },
+      "predicate": {
+        "id": "local:relates_to",
+        "label": "relates to",
+        "vocabulary": "local",
+        "unmapped": true,
+        "source_verb": "observed"
+      },
+      "modality": "reported",
+      "polarity": "positive",
+      "status": "asserted",
+      "provenance": {
+        "source_id": "P1",
+        "doi": "10.1371/journal.pone.0196521",
+        "title": "Estimating city-level travel patterns using street imagery: A case study of using Google Street View in Britain",
+        "authors": [
+          "Rahul Goel",
+          "Leandro M. T. Garcia",
+          "Anna Goodman",
+          "Rob Johnson",
+          "Rachel Aldred",
+          "Manoradhan Murugesan",
+          "Soren Brage",
+          "Kavi Bhalla",
+          "James Woodcock"
+        ],
+        "year": 2018,
+        "version": null,
+        "metadata_notes": [
+          "version: not reported in available source metadata"
+        ]
+      },
+      "confidence_basis": "Directly reported in the cited methods or results text.",
+      "evidence": {
+        "paragraph_id": "P1P84",
+        "quote_start": 86,
+        "quote_end": 319,
+        "page": 10,
+        "section": null,
+        "locator": null,
+        "view": "paper.pdf",
+        "text_sha256": "386a990f13b096f809f55063c6ff437ef319cf72be11ae61f0de63d6cb00574c",
+        "char_start": 86,
+        "char_end": 319,
+        "quote": "From a total of 68000 images, we observed the following number of images with at least one of these road users—7101 (pedestrians), 620 (cyclists), 534 (parked cycles), 48900 (cars), 366 (motorcycles), 925(bus) and 11184 (vans/trucks)"
+      },
+      "measurement": {
+        "value": 11184,
+        "unit": "image",
+        "comparator": "eq"
+      },
+      "conditions": [
+        {
+          "text": "Within the 68,000-image corpus; one image may contain multiple road-user categories."
+        }
+      ],
+      "claim_state": "confirmed"
+    },
+    {
+      "id": "A20",
+      "subject": {
+        "text": "Study model evaluation",
+        "normalized": "Study model evaluation",
+        "entity_id": "urn:nanopub:entity:d959edd1dbbb1185d11f2f5887b4b9aae3b8377d8c762ea154eae705d38c43e6"
+      },
+      "object": {
+        "text": "leave-one-out cross validation",
+        "normalized": "leave-one-out cross validation",
+        "entity_id": "urn:nanopub:entity:b82835b8d5283be361ca4686b91ad73a773b21dd10908162e908bf437dbc31a7"
+      },
+      "predicate": {
+        "id": "local:relates_to",
+        "label": "relates to",
+        "vocabulary": "local",
+        "unmapped": true,
+        "source_verb": "used"
+      },
+      "modality": "reported",
+      "polarity": "positive",
+      "status": "asserted",
+      "provenance": {
+        "source_id": "P1",
+        "doi": "10.1371/journal.pone.0196521",
+        "title": "Estimating city-level travel patterns using street imagery: A case study of using Google Street View in Britain",
+        "authors": [
+          "Rahul Goel",
+          "Leandro M. T. Garcia",
+          "Anna Goodman",
+          "Rob Johnson",
+          "Rachel Aldred",
+          "Manoradhan Murugesan",
+          "Soren Brage",
+          "Kavi Bhalla",
+          "James Woodcock"
+        ],
+        "year": 2018,
+        "version": null,
+        "metadata_notes": [
+          "version: not reported in available source metadata"
+        ]
+      },
+      "confidence_basis": "Directly reported in the cited methods or results text.",
+      "evidence": {
+        "paragraph_id": "P1P71",
+        "quote_start": 0,
+        "quote_end": 86,
+        "page": 8,
+        "section": null,
+        "locator": null,
+        "view": "paper.pdf",
+        "text_sha256": "859967c83b7abab1681d7439343148b776d3fab1b66d40792fd178570f08e5d4",
+        "char_start": 0,
+        "char_end": 86,
+        "quote": "To test the performance of the models, we used leave-one-out cross validation (LOOCV)."
+      },
+      "claim_state": "confirmed"
+    }
+  ],
+  "coverage": [
+    {
+      "question_id": "Q1",
+      "question": "Number of cities",
+      "status": "answered",
+      "assertion_ids": [
+        "A1"
+      ]
+    },
+    {
+      "question_id": "Q2",
+      "question": "Images per city",
+      "status": "answered",
+      "assertion_ids": [
+        "A2"
+      ]
+    },
+    {
+      "question_id": "Q3",
+      "question": "Accuracy on an independent external test dataset",
+      "status": "insufficient_evidence",
+      "reason_code": "EXTERNAL_VALIDATION_NOT_REPORTED",
+      "note": "The paper reports leave-one-out cross-validation inside the study dataset."
+    }
+  ],
+  "uncertainty": {
+    "unreported": [
+      "Accuracy on an independent external test dataset: the paper describes internal leave-one-out cross-validation."
+    ]
+  }
+}

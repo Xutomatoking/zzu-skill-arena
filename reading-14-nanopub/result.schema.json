@@ -1,0 +1,65 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.org/nanopublication.result.schema.json",
+  "title": "NanopublicationResult",
+  "description": "Core schema for /app/output/result.json. Dynamic fields from the case output_contract appear at top level and retain their exact names.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["case_id", "status", "assertions", "provenance_report", "validation_report"],
+  "properties": {
+    "case_id": { "type": "string", "minLength": 1 },
+    "status": { "enum": ["success", "partial", "failed"] },
+    "assertions": { "type": "array", "items": { "$ref": "nanopublication.schema.json#/definitions/assertion" } },
+    "sources": { "type": "array", "items": { "type": "object", "required": ["source_id"] } },
+    "coverage": { "type": "array", "items": { "$ref": "nanopublication.schema.json#/definitions/coverage_item" } },
+    "processing_status": { "enum": ["processed", "partial", "failed"] },
+    "contract_validation": { "type": "object" },
+    "contract_evidence": {
+      "type": "object",
+      "additionalProperties": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+    },
+    "mapping_errors": { "type": "array", "items": { "$ref": "#/definitions/mapping_error" } },
+    "provenance_report": { "$ref": "#/definitions/provenance_report" },
+    "validation_report": { "$ref": "#/definitions/validation_report" },
+    "uncertainty": { "$ref": "nanopublication.schema.json#/definitions/uncertainty" },
+    "limitations": { "type": "array", "items": { "type": "string" } },
+    "change_log": { "type": "array", "items": { "type": "string" } }
+  },
+  "definitions": {
+    "mapping_error": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["field", "reason"],
+      "properties": {
+        "field": { "type": "string", "minLength": 1 },
+        "reason": { "type": "string", "minLength": 1 },
+        "source_verb": { "type": ["string", "null"] },
+        "count": { "type": "integer", "minimum": 1 },
+        "assertion_ids": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+      }
+    },
+    "provenance_report": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["quotes_checked", "quotes_verified", "verified_pct"],
+      "properties": {
+        "quotes_checked": { "type": "integer", "minimum": 0 },
+        "quotes_verified": { "type": "integer", "minimum": 0 },
+        "quotes_failed": { "type": "integer", "minimum": 0 },
+        "verified_pct": { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
+        "method": { "type": "string" }
+      }
+    },
+    "validation_report": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["schema_violations", "predicate_violations", "quotes_failed"],
+      "properties": {
+        "schema_violations": { "type": "integer", "minimum": 0 },
+        "predicate_violations": { "type": "integer", "minimum": 0 },
+        "quotes_failed": { "type": "integer", "minimum": 0 },
+        "exit_code": { "type": "integer" }
+      }
+    }
+  }
+}

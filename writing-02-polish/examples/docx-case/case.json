@@ -1,0 +1,22 @@
+{
+  "case_id": "local-docx-sensor-drift",
+  "manuscripts": [
+    "draft.docx"
+  ],
+  "protected_terms": [
+    "temperature sensor",
+    "reference thermometer",
+    "stabilization interval",
+    "bench test"
+  ],
+  "output_contract": {
+    "润色后全文": "string",
+    "稿件": "array",
+    "句级四列表": "array",
+    "修改类型统计": "object",
+    "保真校验": "object",
+    "引用映射": "array",
+    "未确认项": "array",
+    "改动率": "number"
+  }
+}

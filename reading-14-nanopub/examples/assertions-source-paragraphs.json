@@ -1,0 +1,42 @@
+[
+  {
+    "source_id": "P1",
+    "paragraph_id": "P1P13",
+    "pid_source": "synthetic",
+    "section": null,
+    "page": 1,
+    "text": "We sampled 34 cities in Great Britain. In each city, we accessed 2000 GSV images from 1000 random locations. We selected archived images from time periods overlapping with the 2011 Census and the 2011–2013 Active People Survey (APS). We manually annotated the images into seven categories of road users. We developed regression models with the counts of images of road users as predictors. The outcomes included Census-reported commute shares of four modes (combined walking plus public transport, cycling, motorcycle, and car), as well as APS-reported past-month participation in walking and cycling.",
+    "view": "paper.pdf",
+    "text_sha256": "1bb2898657ddeda117fd7a70669897f3497c37dc75ff4f17ac308bd7fc55d116"
+  },
+  {
+    "source_id": "P1",
+    "paragraph_id": "P1P20",
+    "pid_source": "synthetic",
+    "section": null,
+    "page": 1,
+    "text": "We found high correlations between GSV counts of cyclists (‘GSV-cyclists’) and cycle commute mode share (r = 0.92)/past-month cycling (r = 0.90). Likewise, GSV-pedestrians was moderately correlated with past-month walking for transport (r = 0.46), GSV-motorcycles was moderately correlated with commute share of motorcycles (r = 0.44), and GSV-buses was highly correlated with commute share of walking plus public transport (r = 0.81). GSVcar was not correlated with car commute mode share (r = –0.12). However, in multivariable regression models, all outcomes were predicted well, except past-month walking. The prediction performance was measured using cross-validation analyses. GSV-buses and GSVcyclists are the strongest predictors for most outcomes.",
+    "view": "paper.pdf",
+    "text_sha256": "6b6d685ce9cb373f9812a4bdc5427d42ed32d0f11cd01966282d66ee3d736ddb"
+  },
+  {
+    "source_id": "P1",
+    "paragraph_id": "P1P71",
+    "pid_source": "synthetic",
+    "section": null,
+    "page": 8,
+    "text": "To test the performance of the models, we used leave-one-out cross validation (LOOCV). In this method, one data point is excluded (test set), while the model is developed using all the other data points (training set). Using the model, the value of the test data point is predicted and this process is repeated for the whole dataset. Given a small dataset (n = 34 for Census and n = 29 for APS), LOOCV is an appropriate method of cross validation since it retains nearly all data points in its training dataset, while still testing against the bias any outlier may bring.",
+    "view": "paper.pdf",
+    "text_sha256": "859967c83b7abab1681d7439343148b776d3fab1b66d40792fd178570f08e5d4"
+  },
+  {
+    "source_id": "P1",
+    "paragraph_id": "P1P84",
+    "pid_source": "synthetic",
+    "section": null,
+    "page": 10,
+    "text": "Table 1 presents the descriptive statistics of Census and APS variables at PUA level. From a total of 68000 images, we observed the following number of images with at least one of these road users—7101 (pedestrians), 620 (cyclists), 534 (parked cycles), 48900 (cars), 366 (motorcycles), 925(bus) and 11184 (vans/trucks). These do not total to 68000 as one image can have more than one road user. There is large variation in the city-specific number of images for different road users. The highest number of images is for cars (average 1438 across 34 cities) followed by pedestrians (209), while the number is much lower for other road users, varying from an average of 11 for motorcycles to 27 for buses.",
+    "view": "paper.pdf",
+    "text_sha256": "386a990f13b096f809f55063c6ff437ef319cf72be11ae61f0de63d6cb00574c"
+  }
+]

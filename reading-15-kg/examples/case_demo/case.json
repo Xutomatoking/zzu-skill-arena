@@ -1,0 +1,26 @@
+{
+  "case_id": "case-demo-lfp",
+  "doi": "10.1039/d6ra07431f",
+  "title": "Cost effective synthesis of LiFePO4 cathodes using iron metal precursor",
+  "authors": [
+    "Md Faiyaz Jamil",
+    "Lakshmi Surag Singavarapu",
+    "Ayush Morchhale",
+    "Zhenghuan Tang",
+    "Mengyuan Chen",
+    "Xiaosong Huang",
+    "Lei Wang",
+    "Gongshin Qi",
+    "Jung-Hyun Kim"
+  ],
+  "language": "en",
+  "output_contract": {
+    "case_id": "identifier of this case",
+    "status": "success | partial | failed",
+    "main_result": "the knowledge graph answer for this case",
+    "knowledge_graph": "nodes, edges and their evidence",
+    "evidence": "paragraph-level locations and quotes",
+    "queries": "at least three executed queries with results",
+    "uncertainty": "unreported / undetermined / conflicting items"
+  }
+}

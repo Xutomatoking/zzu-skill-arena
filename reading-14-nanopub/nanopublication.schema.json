@@ -1,0 +1,229 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.org/nanopublication.schema.json",
+  "title": "NanopublicationAssertionSet",
+  "description": "Fixed schema for the assertion set (assertions.json). This is the machine-checkable nanopublication layer. result.json is validated separately by result.schema.json, which wraps this and adds the case's dynamic output_contract fields.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "case_id", "processing_status", "assertions", "coverage"],
+  "properties": {
+    "schema_version": { "type": "string", "minLength": 1 },
+    "vocabulary_release": { "type": "string" },
+    "case_id": { "type": "string", "minLength": 1 },
+    "processing_status": { "enum": ["processed", "partial", "failed"] },
+    "assertions": { "type": "array", "items": { "$ref": "#/definitions/assertion" } },
+    "coverage": { "type": "array", "items": { "$ref": "#/definitions/coverage_item" } },
+    "validation_errors": { "type": "array", "items": { "$ref": "#/definitions/validation_error" } },
+    "uncertainty": { "$ref": "#/definitions/uncertainty" },
+    "change_log": { "type": "array", "items": { "type": "string" } }
+  },
+  "definitions": {
+    "assertion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "subject", "predicate", "object", "status", "evidence", "provenance"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^A[0-9]+$" },
+        "subject": { "$ref": "#/definitions/term" },
+        "predicate": { "$ref": "#/definitions/predicate" },
+        "object": { "$ref": "#/definitions/term" },
+        "claim_state": { "enum": ["confirmed", "hypothesis", "negated"] },
+        "minimal": { "type": "boolean" },
+        "needs_review": { "type": "boolean" },
+        "polarity": { "enum": ["positive", "negative", "neutral"] },
+        "modality": { "enum": ["factual", "suggestive", "hypothetical", "reported"] },
+        "conditions": { "type": "array", "items": { "$ref": "#/definitions/condition" } },
+        "measurement": { "anyOf": [ { "$ref": "#/definitions/measurement" }, { "type": "null" } ] },
+        "confidence_basis": { "type": "string", "minLength": 1 },
+        "status": { "enum": ["asserted", "conflict", "insufficient_evidence"] },
+        "evidence": { "$ref": "#/definitions/evidence" },
+        "provenance": { "$ref": "#/definitions/provenance" }
+      },
+      "allOf": [
+        { "$ref": "#/definitions/status_asserted_rule" },
+        { "$ref": "#/definitions/status_insufficient_rule" },
+        { "$ref": "#/definitions/local_predicate_rule" }
+      ]
+    },
+    "status_asserted_rule": {
+      "if": {
+        "properties": { "status": { "enum": ["asserted", "conflict"] } },
+        "required": ["status"]
+      },
+      "then": {
+        "properties": {
+          "evidence": {
+            "required": ["quote", "quote_start", "quote_end", "paragraph_id"],
+            "properties": {
+              "quote": { "type": "string", "minLength": 1 },
+              "quote_start": { "type": "integer", "minimum": 0 },
+              "quote_end": { "type": "integer", "minimum": 0 },
+              "paragraph_id": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    },
+    "status_insufficient_rule": {
+      "if": {
+        "properties": { "status": { "const": "insufficient_evidence" } },
+        "required": ["status"]
+      },
+      "then": {
+        "properties": {
+          "evidence": {
+            "required": ["missing", "reason_code"],
+            "properties": {
+              "quote": { "type": "null" },
+              "quote_start": { "type": "null" },
+              "quote_end": { "type": "null" },
+              "paragraph_id": { "type": ["string", "null"] },
+              "missing": { "type": "string", "minLength": 1 },
+              "reason_code": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]*$" }
+            }
+          }
+        }
+      }
+    },
+    "local_predicate_rule": {
+      "if": {
+        "properties": { "predicate": { "properties": { "id": { "const": "local:relates_to" } }, "required": ["id"] } },
+        "required": ["predicate"]
+      },
+      "then": {
+        "properties": {
+          "predicate": {
+            "required": ["unmapped", "source_verb"],
+            "properties": {
+              "unmapped": { "const": true },
+              "source_verb": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    },
+    "term": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text"],
+      "properties": {
+        "text": { "type": "string", "minLength": 1 },
+        "type": { "type": "string" },
+        "normalized": { "type": "string" },
+        "entity_id": { "type": "string" },
+        "entity_iri": { "type": "string" },
+        "entity_vocabulary": { "type": "string" }
+      }
+    },
+    "predicate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "vocabulary"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_]*:[A-Za-z0-9_]+$" },
+        "label": { "type": "string", "minLength": 1 },
+        "vocabulary": { "enum": ["RO", "BFO", "GO", "SIO", "local"] },
+        "unmapped": { "type": "boolean" },
+        "source_verb": { "type": "string" }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["quote", "quote_start", "quote_end", "paragraph_id"],
+      "properties": {
+        "char_start": { "type": ["integer", "null"], "minimum": 0 },
+        "char_end": { "type": ["integer", "null"], "minimum": 0 },
+        "quote": { "type": ["string", "null"] },
+        "quote_start": { "type": ["integer", "null"], "minimum": 0 },
+        "quote_end": { "type": ["integer", "null"], "minimum": 0 },
+        "paragraph_id": { "type": ["string", "null"] },
+        "page": { "type": ["integer", "null"] },
+        "section": { "type": ["string", "null"] },
+        "view": { "type": ["string", "null"] },
+        "locator": { "type": ["string", "null"] },
+        "text_sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+        "missing": { "type": ["string", "null"] },
+        "reason_code": { "type": ["string", "null"], "pattern": "^[A-Z][A-Z0-9_]*$" }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_id", "doi", "authors", "year"],
+      "properties": {
+        "source_id": { "type": "string", "minLength": 1 },
+        "doi": { "type": ["string", "null"] },
+        "title": { "type": ["string", "null"] },
+        "authors": { "type": ["array", "null"], "items": { "type": "string" } },
+        "year": { "type": ["integer", "null"] },
+        "version": { "type": ["string", "null"] },
+        "metadata_notes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "condition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text"],
+      "properties": {
+        "text": { "type": "string", "minLength": 1 },
+        "variable": { "type": "string" },
+        "value": { "type": ["string", "number", "null"] },
+        "unit": { "type": "string" }
+      }
+    },
+    "measurement": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": { "type": ["number", "string"] },
+        "unit": { "type": "string" },
+        "comparator": { "enum": ["eq", "lt", "lte", "gt", "gte", "approx"] }
+      }
+    },
+    "coverage_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["question_id", "status"],
+      "properties": {
+        "question_id": { "type": "string", "minLength": 1 },
+        "question": { "type": "string" },
+        "status": { "enum": ["answered", "insufficient_evidence", "conflict", "not_applicable"] },
+        "assertion_ids": { "type": "array", "items": { "type": "string" } },
+        "reason_code": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]*$" },
+        "note": { "type": "string" }
+      }
+    },
+    "validation_error": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "message"],
+      "properties": {
+        "code": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]*$" },
+        "message": { "type": "string", "minLength": 1 },
+        "assertion_id": { "type": "string" },
+        "detail": { "type": "string" }
+      }
+    },
+    "uncertainty": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "unreported": { "type": "array", "items": { "type": "string" } },
+        "undetermined": { "type": "array", "items": { "type": "string" } },
+        "conflicts": { "type": "array", "items": { "$ref": "#/definitions/conflict" } }
+      }
+    },
+    "conflict": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["assertion_ids", "description"],
+      "properties": {
+        "assertion_ids": { "type": "array", "items": { "type": "string" }, "minItems": 2 },
+        "description": { "type": "string", "minLength": 1 },
+        "conditions_comparable": { "type": "boolean" },
+        "differing_fields": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

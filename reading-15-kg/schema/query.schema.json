@@ -1,0 +1,23 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.org/kg/query.schema.json",
+  "title": "Query specification",
+  "type": "object",
+  "required": ["kind"],
+  "additionalProperties": true,
+  "properties": {
+    "id": {"type": "string"},
+    "kind": {
+      "type": "string",
+      "enum": ["shared_methods", "material_identity", "comparable_claims", "entity", "neighbors", "evidence_for", "relations"]
+    },
+    "question": {"type": "string"},
+    "question_en": {"type": "string"},
+    "text": {"type": "string", "description": "for kind=entity: surface form or canonical to look up"},
+    "node_type": {"type": "string", "description": "for kind=entity: filter by node type"},
+    "relation": {"type": "string", "description": "for kind=relations: relation type to retrieve"},
+    "authors_own": {"type": "boolean", "description": "for kind=relations: restrict to authors' own results"},
+    "node_id": {"type": "string", "description": "for kind=neighbors"},
+    "edge_id": {"type": "string", "description": "for kind=evidence_for"}
+  }
+}

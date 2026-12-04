@@ -1,0 +1,78 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.org/kg/result.schema.json",
+  "title": "Case result",
+  "description": "Result envelope. Every field named by the case's output_contract is additionally copied into the optional 'contract' object.",
+  "type": "object",
+  "required": ["case_id", "status", "summary", "graph", "queries", "evidence", "merge_decisions", "uncertainty", "limitations", "change_log"],
+  "additionalProperties": true,
+  "properties": {
+    "case_id": {"type": "string"},
+    "status": {"type": "string", "enum": ["success", "partial", "failed"]},
+    "task": {"type": "string"},
+    "summary": {
+      "type": "object",
+      "required": ["n_documents", "n_nodes", "n_edges", "n_queries_executed"],
+      "properties": {
+        "n_documents": {"type": "integer", "minimum": 0},
+        "n_nodes": {"type": "integer", "minimum": 0},
+        "n_edges": {"type": "integer", "minimum": 0},
+        "n_queries_executed": {"type": "integer", "minimum": 0},
+        "nodes_by_type": {"type": "object"},
+        "edges_by_type": {"type": "object"},
+        "answer": {"type": "string"}
+      }
+    },
+    "graph": {
+      "type": "object",
+      "required": ["path", "n_nodes", "n_edges"],
+      "properties": {
+        "path": {"type": "string"},
+        "nodes": {"type": "string"},
+        "edges": {"type": "string"},
+        "edge_table": {"type": "string"},
+        "graphml": {"type": "string"},
+        "readable": {"type": "string"},
+        "n_nodes": {"type": "integer"},
+        "n_edges": {"type": "integer"}
+      }
+    },
+    "queries": {
+      "type": "object",
+      "required": ["executed", "items"],
+      "properties": {
+        "path": {"type": "string"},
+        "executed": {"type": "integer", "minimum": 3},
+        "failed": {"type": "integer", "minimum": 0},
+        "items": {"type": "array", "items": {"type": "object"}}
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": ["checked", "verified", "verified_pct"],
+      "properties": {
+        "report": {"type": "string"},
+        "checked": {"type": "integer", "minimum": 0},
+        "verified": {"type": "integer", "minimum": 0},
+        "verified_pct": {"type": "number", "minimum": 0, "maximum": 100},
+        "locator_kind": {"type": "string", "enum": ["jats_paragraph_id"]}
+      }
+    },
+    "merge_decisions": {
+      "type": "object",
+      "required": ["merged", "kept_separate"],
+      "properties": {
+        "merged": {"type": "integer", "minimum": 0},
+        "kept_separate": {"type": "integer", "minimum": 0},
+        "ledger": {"type": "string"}
+      }
+    },
+    "coverage": {"type": "object"},
+    "uncertainty": {"type": "array", "items": {"type": "object"}},
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "change_log": {"type": "object"},
+    "artifacts": {"type": "object"},
+    "contract": {"type": "object"},
+    "error": {"type": "string"}
+  }
+}
